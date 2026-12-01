@@ -1,13 +1,15 @@
 import pathlib
 d=pathlib.Path(__file__).parent
-css=(d/'src/style.css').read_text();body=(d/'src/body.html').read_text();js=(d/'src/app.js').read_text()
+# The last part's title lives here, in one place (Danny is still choosing: Hope, Can, Will or Do).
+LAST='Hope'
+css=(d/'src/style.css').read_text();body=(d/'src/body.html').read_text().replace('{{LAST}}',LAST);js=(d/'src/app.js').read_text()
 html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Kids Can't Read</title>
-<meta name="description" content="Kids aren't reading. The weakest readers can't, almost everyone reads less for fun, and the people who could fix it have reasons not to. An illustrated feature.">
+<meta name="description" content="Kids aren't reading. The weakest readers can't, far fewer people read for fun, and many of the adults who could fix it have had reasons not to. An illustrated feature.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Kids Can't Read">
 <meta property="og:description" content="Kids aren't reading. An illustrated feature on who can't, who doesn't, who won't fix it, and what works.">

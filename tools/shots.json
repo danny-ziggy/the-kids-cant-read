@@ -1,33 +1,361 @@
 [
-{"n":"01title0","sel":"#top","p":0},
-{"n":"02titleend","sel":"#top","p":1},
-{"n":"03yrs-a","sel":"#history","p":0.1},
-{"n":"04yrs-b","sel":"#history","p":0.5},
-{"n":"05yrs-c","sel":"#history","p":0.95},
-{"n":"06brain-a","sel":".sc.brain","p":0.15},
-{"n":"07brain-b","sel":".sc.brain","p":0.95},
-{"n":"08amb","sel":".amb","dy":0,"wait":900},
-{"n":"09soc","sel":".soc","dy":0},
-{"n":"10pile-a","sel":".sc.pile","p":0.4},
-{"n":"11pile-b","sel":".sc.pile","p":0.95},
-{"n":"12tier","sel":".tier","dy":0},
-{"n":"13tier2","sel":".tier .panels","dy":-20},
-{"n":"14thesis","sel":"#thesis","dy":0,"wait":900},
-{"n":"15words","sel":".words","dy":-40},
-{"n":"16cover","sel":"#cant","dy":0,"wait":900},
-{"n":"17split-a","sel":"#split","p":0.2},
-{"n":"18split-b","sel":"#split","p":0.5},
-{"n":"19split-c","sel":"#split","p":0.95},
-{"n":"20sen-a","sel":"#seniors","p":0.05},
-{"n":"21sen-b","sel":"#seniors","p":0.95},
-{"n":"22dec","sel":"#decoder","dy":0},
-{"n":"23dec2","sel":"#dec","dy":-10},
-{"n":"24grades","sel":"#grades","dy":0,"wait":2200},
-{"n":"25grades2","sel":"#gChart","dy":-60,"wait":2200},
-{"n":"26vs","sel":".vs","dy":-200},
-{"n":"27adults","sel":".adults","dy":0},
-{"n":"28plan","sel":"#plan","dy":0},
-{"n":"29plan2","sel":"#planQ","dy":-20},
-{"n":"30next","sel":"#cant .next","dy":0},
-{"n":"31dont","sel":"#dont","dy":0}
+{
+"n": "01title0",
+"sel": "#top",
+"p": 0
+},
+{
+"n": "02titleend",
+"sel": "#top",
+"p": 1
+},
+{
+"n": "03yrs-a",
+"sel": "#history",
+"p": 0.1
+},
+{
+"n": "04yrs-b",
+"sel": "#history",
+"p": 0.5
+},
+{
+"n": "05yrs-c",
+"sel": "#history",
+"p": 0.95
+},
+{
+"n": "06brain-a",
+"sel": ".sc.brain",
+"p": 0.15
+},
+{
+"n": "07brain-b",
+"sel": ".sc.brain",
+"p": 0.95
+},
+{
+"n": "08amb",
+"sel": ".amb",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "09soc",
+"sel": ".soc",
+"dy": 0
+},
+{
+"n": "10pile-a",
+"sel": ".sc.pile",
+"p": 0.4
+},
+{
+"n": "11pile-b",
+"sel": ".sc.pile",
+"p": 0.95
+},
+{
+"n": "12tier",
+"sel": ".tier",
+"dy": 0
+},
+{
+"n": "13tier2",
+"sel": ".tier .panels",
+"dy": -20
+},
+{
+"n": "14thesis",
+"sel": "#thesis",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "15words",
+"sel": ".words",
+"dy": -40
+},
+{
+"n": "16cover",
+"sel": "#cant",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "17split-a",
+"sel": "#split",
+"p": 0.2
+},
+{
+"n": "18split-b",
+"sel": "#split",
+"p": 0.5
+},
+{
+"n": "19split-c",
+"sel": "#split",
+"p": 0.95
+},
+{
+"n": "20sen-a",
+"sel": "#seniors",
+"p": 0.05
+},
+{
+"n": "21sen-b",
+"sel": "#seniors",
+"p": 0.95
+},
+{
+"n": "22dec",
+"sel": "#decoder",
+"dy": 0
+},
+{
+"n": "23dec2",
+"sel": "#dec",
+"dy": -10
+},
+{
+"n": "24grades",
+"sel": "#grades",
+"dy": 0,
+"wait": 2200
+},
+{
+"n": "25grades2",
+"sel": "#gChart",
+"dy": -60,
+"wait": 2200
+},
+{
+"n": "26vs",
+"sel": ".vs",
+"dy": -200
+},
+{
+"n": "27adults",
+"sel": ".adults",
+"dy": 0
+},
+{
+"n": "28plan",
+"sel": "#plan",
+"dy": 0
+},
+{
+"n": "29plan2",
+"sel": "#planQ",
+"dy": -20
+},
+{
+"n": "30next",
+"sel": "#cant .next",
+"dy": 0
+},
+{
+"n": "40words",
+"sel": "#words",
+"dy": 0,
+"wait": 1500
+},
+{
+"n": "41words2",
+"sel": "#wbars",
+"dy": -80,
+"wait": 1600
+},
+{
+"n": "42grown",
+"sel": "#grownups",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "43ra",
+"sel": "#ra",
+"dy": -200,
+"wait": 1600
+},
+{
+"n": "44dontcv",
+"sel": "#dont",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "45fun-a",
+"sel": "#fun",
+"p": 0.05
+},
+{
+"n": "46fun-b",
+"sel": "#fun",
+"p": 0.95
+},
+{
+"n": "47fun2",
+"sel": "#fun + .pg",
+"dy": 0
+},
+{
+"n": "48rom-a",
+"sel": ".sc.romance",
+"p": 0.3
+},
+{
+"n": "49rom-b",
+"sel": ".sc.romance",
+"p": 0.95
+},
+{
+"n": "50always",
+"sel": ".always",
+"dy": 0,
+"wait": 1800
+},
+{
+"n": "51rules",
+"sel": ".rules",
+"dy": 0
+},
+{
+"n": "52rules2",
+"sel": ".rules .vs",
+"dy": -300
+},
+{
+"n": "53buys",
+"sel": ".buys",
+"dy": 0
+},
+{
+"n": "54buys2",
+"sel": ".buys .hbars",
+"dy": -250,
+"wait": 1600
+},
+{
+"n": "55twelve",
+"sel": "#summer",
+"dy": 0,
+"wait": 1500
+},
+{
+"n": "56wontcv",
+"sel": "#wont",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "57money",
+"sel": "#money",
+"dy": 0,
+"wait": 1600
+},
+{
+"n": "58money2",
+"sel": "#money .hbars",
+"dy": -60,
+"wait": 1600
+},
+{
+"n": "59board",
+"sel": ".board",
+"dy": 0
+},
+{
+"n": "60board2",
+"sel": ".board .cards",
+"dy": -20
+},
+{
+"n": "61wontfix",
+"sel": "#wontfix",
+"dy": 0,
+"wait": 1600
+},
+{
+"n": "62wontfix2",
+"sel": "#wontfix .hbars",
+"dy": -40,
+"wait": 1600
+},
+{
+"n": "63sued",
+"sel": "#detroit",
+"dy": 0
+},
+{
+"n": "64sued2",
+"sel": "#detroit .docket",
+"dy": -40,
+"wait": 1800
+},
+{
+"n": "65hopecv",
+"sel": "#hope",
+"dy": 0,
+"wait": 900
+},
+{
+"n": "66miss",
+"sel": "#mississippi",
+"dy": 0,
+"wait": 1800
+},
+{
+"n": "67miss2",
+"sel": "#mississippi .hbars",
+"dy": -80,
+"wait": 1800
+},
+{
+"n": "68nine",
+"sel": ".nine",
+"dy": 0,
+"wait": 1600
+},
+{
+"n": "69laws",
+"sel": ".laws",
+"dy": 0,
+"wait": 1800
+},
+{
+"n": "70bend",
+"sel": ".bend",
+"dy": 0
+},
+{
+"n": "71fin-a",
+"sel": "#end",
+"p": 0.25
+},
+{
+"n": "72fin-b",
+"sel": "#end",
+"p": 0.6
+},
+{
+"n": "73fin-c",
+"sel": "#end",
+"p": 0.95
+},
+{
+"n": "74credits",
+"sel": "#credits",
+"dy": 0
+},
+{
+"n": "75credits2",
+"sel": "#srcs",
+"dy": -40
+},
+{
+"n": "76thesis",
+"sel": ".words",
+"dy": -40
+}
 ]

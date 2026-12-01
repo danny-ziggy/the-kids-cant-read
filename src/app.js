@@ -224,7 +224,7 @@ function qDraw(){
   for(let i=0;i<N;i++){const q=(i+.5)/N*100,y=base-drop(q)*s*qT,pth=kid(step*(i+.5),y,kw,kh)+' ';
     const pin=PCT.some(([pp])=>Math.abs(q-pp)<50/N);if(pin)hi+=pth;else d+=pth;}
   if(qT>.96)PCT.forEach(([pp,dv])=>{if(pp===25||pp===75)return;const i=Math.min(N-1,Math.floor(pp/100*N)),x=step*(i+.5),y=base-dv*s+fs*1.7;
-    const a=pp===10?'start':pp===90?'end':'middle';labs+=`<text class="dv" x="${a==='start'?x-kw/2:a==='end'?x+kw/2:x}" y="${y}" text-anchor="${a}">${dv===0?'0':'−'+Math.abs(dv)}</text>`;});
+    const a=pp===10?'start':pp===90?'end':'middle';labs+=`<text class="dv" x="${a==='start'?x-kw/2:a==='end'?x+kw/2:x}" y="${y}" text-anchor="${a}">${dv===0?'≈ same':'−'+Math.abs(dv)}</text>`;});
   queue.innerHTML=`<rect class="tape" x="0" y="${base}" width="${W}" height="6"/>
     <text class="yr" x="0" y="${top-14}">${qT<.5?'1992':'2024'}</text>
     <path class="kid" d="${d}"/><path class="kid pin" d="${hi}"/>${labs}
@@ -320,6 +320,58 @@ else new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){gC.cl
 (()=>{const g=$('#grid100');let o='';const w=26,h=58,cols=20;
   for(let i=0;i<100;i++){const c=i%cols,r=Math.floor(i/cols);o+=`<path class="kid${i<16?' a':i<25?' b':''}" d="${kid(16+c*36,70+r*72,w,h)}"/>`;}
   g.setAttribute('viewBox','0 0 724 368');g.innerHTML=o;})();
+
+/* ---------- grow-on-arrival graphics ---------- */
+const anims=$$('.anim');
+if(RM||!('IntersectionObserver'in window))anims.forEach(a=>a.classList.add('on'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.35});anims.forEach(a=>io.observe(a));}
+
+/* ---------- Don't: the shrinking stack ---------- */
+const FUN=[[1984,35],[2012,27],[2020,17],[2023,14],[2025,14]];
+const stack=$('#stack');
+(()=>{const rnd=mkRnd(3),cols=['#000','#E0201B','#2347D9','#000','#fff'];let out='';
+  let gh='';for(let i=0;i<35;i++){const w=230+rnd()*110,x=200-w/2+(rnd()-.5)*26,y=392-(i+1)*11.2;gh+=`<rect class="gh" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="2"/>`;out+=`<rect class="bk" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="2" fill="${cols[i%5]}"${i%5===4?' stroke="#000" stroke-width="2.5"':''}/>`;}
+  stack.setAttribute('viewBox','0 0 400 400');stack.innerHTML=gh+out;})();
+const books=$$('.bk',stack);let funI=-1;
+SC.fun=p=>{const i=Math.min(4,Math.floor(clamp((p-.06)*1.3)*5));if(i===funI)return;funI=i;const[y,v]=FUN[i];
+  books.forEach((b,n)=>b.classList.toggle('gone',n>=v));$('#nFun').textContent=v+'%';
+  $('#tFun').textContent=`of 13-year-olds read for fun almost every day in ${y}${i===4?', down from 35% in 1984':''}.`;if(i)pop($('#nFun'));};
+
+/* ---------- Don't: a book closes into a phone ---------- */
+const mo=$('#morph'),bl=$('.bk-l',mo),br=$('.bk-r',mo),gl=$('.glow',mo);
+SC.romance=p=>{
+  const a=clamp((p-.05)/.4),b=clamp((p-.5)/.35);
+  bl.setAttribute('transform',`translate(200 0) scale(${(1-2*a).toFixed(3)} 1) translate(-200 0)`);
+  const rx=(4+b*24).toFixed(1),col=b>0?`rgb(${Math.round(90*(1-b))},0,${Math.round(32*(1-b))})`:'#5A0020';
+  [bl,br].forEach(r=>{r.setAttribute('rx',rx);r.style.fill=col;});
+  gl.style.opacity=b.toFixed(2);
+  mo.style.transform=`translateX(${(-a*18.75).toFixed(2)}%)`;
+};
+
+/* ---------- Don't: twelve books ---------- */
+(()=>{const r=mkRnd(5),C=['#000','#E0201B','#2347D9','#fff','#000','#2347D9'];
+  $('.books12').innerHTML=Array.from({length:12},(_,i)=>`<i style="--i:${i};--h:${(62+r()*38).toFixed(0)}%;--c:${C[i%6]}"></i>`).join('');})();
+
+/* ---------- the last part: 51 squares, 44 filled ---------- */
+(()=>{const t=$('#tiles');const r=mkRnd(9),ix=[...Array(51).keys()];for(let i=50;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}
+  const lit=new Set(ix.slice(0,44));t.innerHTML=Array.from({length:51},(_,i)=>`<i style="--i:${i}"${lit.has(i)?' class="y"':''}></i>`).join('');})();
+
+/* ---------- the ending: CAN'T drops its 'T ---------- */
+const eCells=buildWord($('#gEnd'),['THE','KIDS',"CAN'T",'READ']);
+const eDrop=$$('.gword:nth-child(3) .cell',$('#gEnd')).slice(3);
+SC.fin=p=>{
+  const k=Math.floor(clamp(p/.4)*(eCells.length+.99));
+  eCells.forEach((c,i)=>c.classList.toggle('on',i<k));
+  const d=p>.5;eDrop.forEach(c=>{c.classList.toggle('drop',d);c.classList.toggle('gone',d);});
+  $('#lets').classList.toggle('on',p>.68);
+};
+
+/* ---------- credits: every source link on the page, grouped by part ---------- */
+(()=>{const box=$('#srcs');if(!box)return;const seen=new Set();let html='';
+  parts.forEach(pt=>{const name=($(`[data-nav="${pt.dataset.part}"]`)||{}).textContent||'';const items=[];
+    $$('.srcline a',pt).forEach(a=>{const h=a.href;if(seen.has(h))return;seen.add(h);items.push(`<li><a href="${h}">${a.innerHTML}</a></li>`);});
+    if(items.length)html+=`<h3>${name}</h3><ul>${items.join('')}</ul>`;});
+  box.innerHTML=html;})();
 
 /* ---------- quizzes: visual answers only ---------- */
 $$('.quiz').forEach(q=>$$('.opt',q).forEach(o=>o.addEventListener('click',()=>{

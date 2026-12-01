@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Kids Can't Read</title>
-<meta name="description" content="Kids aren't reading. The weakest readers can't, almost everyone reads less for fun, and the people who could fix it have reasons not to. An illustrated feature.">
+<meta name="description" content="Kids aren't reading. The weakest readers can't, far fewer people read for fun, and many of the adults who could fix it have had reasons not to. An illustrated feature.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Kids Can't Read">
 <meta property="og:description" content="Kids aren't reading. An illustrated feature on who can't, who doesn't, who won't fix it, and what works.">
@@ -427,6 +427,144 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
   .rm-only{display:block}
 }
 
+/* ================= v6 part 2 ================= */
+/* covers: the wordplay line */
+.cover .def{font:800 var(--fs-head)/1.08 var(--fd);font-stretch:90%;letter-spacing:-.01em;max-width:18em}
+[data-pal=romance] .cv-art .moon{fill:#5A0020}
+.words+.after{font:650 var(--fs-lead)/1.25 var(--ft);max-width:22em;margin-top:clamp(22px,4vh,44px);border-top:6px solid #000;padding-top:.35em}
+.one{margin-top:clamp(20px,4vh,40px)}
+.one .mega{color:var(--ac)}
+.one .cap{font-size:var(--fs-body);font-weight:650;margin-top:.4em;max-width:22em}
+
+/* grow on arrival */
+.anim{--go:0}
+.anim.on{--go:1}
+
+/* horizontal bars: label, bar, value just past the bar's end */
+.hbars{display:grid;gap:14px;margin:clamp(20px,4vh,40px) 0 0;max-width:1000px;--max:.7}
+.hbars figcaption{margin-bottom:2px}
+.hb{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr);column-gap:16px;align-items:center}
+.hb .l{font:750 var(--fs-cap)/1.2 var(--ft)}
+.hb i{grid-column:2;grid-row:1;justify-self:start;width:calc(var(--v) * var(--max) * 100%);min-width:6px;height:clamp(28px,4.4vh,42px);background:var(--ac);border-radius:2px 8px 8px 2px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transform-origin:left;transform:scaleX(var(--go));transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hb b{grid-column:2;grid-row:1;justify-self:start;margin-left:calc(var(--v) * var(--max) * 100% + 12px);font:900 var(--fs-lead)/1 var(--fd);font-stretch:88%;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:var(--go);transition:opacity .4s .8s}
+.hb.lo i{background:var(--fg)}
+.hbars.slim{max-width:720px}
+@media (max-width:1099px){.hbars{--max:.52}}
+@media (max-width:699px){
+  .hbars{--max:.58;gap:10px}
+  .hb{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .hb .l{grid-row:1}
+  .hb i,.hb b{grid-column:1;grid-row:2}
+}
+
+/* vertical bars, cut like book spines */
+.vbars{display:flex;align-items:flex-end;gap:clamp(14px,3vw,40px);height:clamp(250px,38vh,400px);margin-top:clamp(20px,4vh,40px);max-width:760px}
+.vb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.vb b{font:900 var(--fs-head)/1 var(--fd);font-stretch:88%;margin-bottom:8px;opacity:var(--go);transition:opacity .4s .7s}
+.vb i{height:calc(var(--v) * (100% - 4.2em));background:var(--ac);border-radius:6px 6px 0 0;box-shadow:inset 12px 0 0 rgba(0,0,0,.16);transform-origin:bottom;transform:scaleY(var(--go));transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.vb span{font:750 var(--fs-cap)/1.2 var(--ft);border-top:5px solid var(--fg);padding-top:8px;min-height:2.6em}
+.gains .vb i{background:var(--ac)}
+
+/* Don't: the shrinking stack */
+.fun .stage{justify-content:flex-start}
+.funrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,60px);align-items:center;flex:1;min-height:0}
+.stack{width:100%;height:100%;max-height:58vh;overflow:visible}
+.stack .bk{transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
+.stack .bk.gone{transform:translateX(190px) rotate(10deg);opacity:0}
+.stack .gh{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:5 6;opacity:.45}
+.funtxt .mega{font-size:var(--fs-giant)}
+.funtxt .lede{margin-top:.3em;max-width:14em}
+@media (max-width:699px){.funrow{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}.stack{max-height:28vh}.funtxt .mega{font-size:var(--fs-mega)}}
+
+/* Don't: a book closes into a phone */
+.romance .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:5vw;align-items:center}
+.romance .h{grid-column:1/-1}
+.romance .morph{width:100%;height:100%;max-height:54vh}
+.romance .bk-l,.romance .bk-r{fill:#5A0020}
+.romance .glow{fill:var(--pencil);opacity:0}
+.romtxt .srcline{margin-top:12px}
+@media (max-width:899px){.romance .stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;row-gap:10px}.romance .morph{max-height:32vh}}
+
+/* Don't: always on */
+.phones{display:flex;gap:clamp(28px,7vw,96px);margin-top:clamp(20px,4vh,40px);align-items:flex-end}
+.phn{display:grid;justify-items:center;gap:10px}
+.phn b{font:900 var(--fs-h2)/1 var(--fd);font-stretch:88%;color:var(--ac)}
+.phn .body{position:relative;width:clamp(104px,15vw,160px);aspect-ratio:9/17;border:8px solid #fff;border-radius:24px;overflow:hidden}
+.phn i{position:absolute;inset:auto 0 0;height:calc(var(--v) * 100%);background:var(--pencil);transform-origin:bottom;transform:scaleY(var(--go));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.phn span{font:800 var(--fs-cap)/1 var(--ft)}
+
+/* Don't: the rules sheet */
+.sheet{background:#fff;color:#14110C;border:4px solid #14110C;max-width:30em;margin-top:clamp(20px,4vh,40px);padding:clamp(16px,3vw,32px) clamp(18px,3vw,36px);box-shadow:10px 10px 0 var(--ac);transform:rotate(-1deg)}
+.sheet-t{font:900 var(--fs-head)/1 var(--fd);font-stretch:85%;border-bottom:4px solid #14110C;padding-bottom:.3em;margin-bottom:.45em}
+.sheet ol{margin:0;padding-left:1.4em;font:700 var(--fs-body)/1.5 var(--ft)}
+.sheet li:last-child{color:var(--ac)}
+.sheet .tag{margin:.9em 0 0;font-weight:650}
+
+/* Don't: twelve books */
+.books12{display:flex;align-items:flex-end;gap:6px;height:clamp(120px,22vh,220px);margin-top:clamp(20px,4vh,40px);max-width:760px}
+.books12 i{flex:1;height:var(--h);background:var(--c);border-radius:3px 3px 0 0;box-shadow:inset 8px 0 0 rgba(0,0,0,.15);transform:translateY(calc((1 - var(--go)) * 30px));opacity:var(--go);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s;transition-delay:calc(var(--i) * 60ms)}
+
+/* Won't: reasons not to */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(20px,4vh,40px)}
+.rcard{background:#fff;color:#000;padding:clamp(18px,2vw,28px);display:grid;align-content:start;gap:.7em;border-top:12px solid #000}
+.rcard h3{font:750 var(--fs-head)/1.05 var(--fh);font-variation-settings:'opsz' 72}
+.rcard .rec{font-weight:650}
+.rcard .rep{border-top:3px dashed #000;padding-top:.6em}
+.rcard .rep b{display:block;font:800 var(--fs-cap)/1.2 var(--ft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25em}
+@media (max-width:1099px){.cards{grid-template-columns:1fr}}
+
+/* Won't: status won't fix */
+.wontfix .tick{display:inline-block;font:800 max(18px,.42em)/1 var(--ft);vertical-align:.25em;background:var(--pencil);color:#000;padding:.3em .55em;border-radius:6px;margin-right:.2em}
+
+/* Won't: the docket */
+.docket{list-style:none;margin:clamp(28px,5vh,52px) 0 0;padding:0;display:grid;gap:18px;max-width:46em}
+.docket li{position:relative;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.3em 1em;align-items:baseline;background:#fff;color:#000;border:4px solid #000;padding:.9em 1.1em}
+.docket b{font:900 var(--fs-lead)/1 var(--fd);font-stretch:85%}
+.docket .stamp{position:absolute;right:14px;top:-16px;font:900 var(--fs-cap)/1 var(--ft);font-style:normal;letter-spacing:.12em;text-transform:uppercase;border:4px solid currentColor;padding:.35em .6em;color:#1D6B37;background:#fff;transform:rotate(4deg) scale(calc(.4 + var(--go) * .6));opacity:var(--go);transition:transform .4s cubic-bezier(.3,1.6,.5,1) .5s,opacity .2s .5s}
+.docket .stamp.red{color:var(--red);transform:rotate(-5deg) scale(calc(.4 + var(--go) * .6));transition-delay:1.1s}
+@media (max-width:699px){.docket li{grid-template-columns:1fr;padding-top:1.1em}}
+
+/* the last part: Mississippi, dots on a 150-180 stretch of the scale */
+.dotrows .hb{position:relative}
+.dotrows .hb::after{content:"";grid-column:2;grid-row:1;align-self:center;width:calc(var(--max) * 100%);height:4px;background:var(--fg);opacity:.25;z-index:0}
+.dotrows .hb i{z-index:1;width:30px;min-width:0;height:30px;border-radius:50%;box-shadow:none;background:var(--fg);margin-left:calc(var(--v) * var(--max) * 100% - 15px);transform:scale(var(--go));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.dotrows .hb b{margin-left:calc(var(--v) * var(--max) * 100% + 24px)}
+.dotrows .hb.us i{background:var(--ac)}
+.dotrows .hb.ms i{background:var(--ac2);width:38px;height:38px;margin-left:calc(var(--v) * var(--max) * 100% - 19px);transition-delay:.8s}
+.dotrows .hb.ms b{color:var(--ac2)}
+@media (max-width:699px){.dotrows .hb::after{grid-column:1;grid-row:2}}
+
+/* the last part: the laws */
+.tiles{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:5px;max-width:860px;margin-top:clamp(20px,4vh,40px)}
+.tiles i{aspect-ratio:1;background:var(--fg);opacity:.14;border-radius:3px;transition:opacity .3s,background .3s;transition-delay:calc(var(--i) * 18ms)}
+.tiles.on i.y{opacity:1;background:var(--ac)}
+
+/* the ending */
+.fin .stage{background:#fff;color:#000;display:grid;place-items:center;align-content:center;gap:5vh;padding:0 3vw}
+#gEnd .cell{transition:width .5s,margin .5s}
+#gEnd .cell.drop{transform:translateY(70vh) rotate(28deg);opacity:0;transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity .4s .6s,width .5s .7s,margin .5s .7s}
+#gEnd .cell.drop.gone{width:0;margin-right:calc(var(--cw) * -.1)}
+.lets{font:italic 700 var(--fs-disp)/1 var(--fh);font-variation-settings:'opsz' 72;color:var(--red);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.lets.on{opacity:1;transform:none}
+
+/* credits */
+.credits .about{max-width:var(--measure);border:4px solid var(--fg);padding:1em 1.2em;margin-top:clamp(20px,4vh,40px)}
+.credits .about h3{font:750 var(--fs-head)/1.05 var(--fh);font-variation-settings:'opsz' 72}
+.credits .about p{margin-top:.6em}
+.srcs{columns:3 14em;column-gap:3em;margin-top:clamp(28px,5vh,56px)}
+.srcs h3{font:900 var(--fs-lead)/1 var(--fd);font-stretch:88%;margin:1em 0 .4em;break-after:avoid}
+.srcs h3:first-child{margin-top:0}
+.srcs ul{margin:0;padding-left:1.1em}
+.srcs li{font:500 var(--fs-cap)/1.35 var(--ft);margin:.3em 0;break-inside:avoid}
+
+@media (prefers-reduced-motion:reduce){
+  .anim{--go:1}
+  .romance .glow{opacity:1}
+  .stack{max-height:40vh}
+}
+
+.nw{white-space:nowrap}
+
 </style>
 </head>
 <body id="top">
@@ -500,7 +638,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
     <div class="drawer" data-d="brain">
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
-        <p>The region is called the visual word form area. In everyone who reads, it sits in about the same spot in the left hemisphere, beside areas that respond to faces and objects. A 2020 study by researchers at MIT, with Dehaene, found that the same part of the visual system in monkeys can already tell real words from strings of random letters, which suggests reading builds on machinery that was there first.</p>
+        <p>The region is called the visual word form area. In nearly everyone who reads, it sits in about the same spot in the left hemisphere, beside areas that respond to faces and objects. A 2020 study by researchers at MIT, with Dehaene, found that neurons in the same part of untrained monkeys' visual system already carry enough information to tell real words from nonsense strings, which suggests reading builds on machinery that was there first.</p>
         <p>“The brain did not evolve for culture,” Dehaene told <cite>Scientific American</cite>, “but culture evolved to be learnable by the brain.” He notes that the alphabet is only about 4,000 years old.</p>
         <p>G. Reid Lyon, who led reading research at the National Institutes of Health, made the case in a 1998 article titled “Why Reading Is Not a Natural Process.” In speech, the separate sounds inside a word run together and are never consciously heard, so no one gets natural practice noticing them.</p>
         <p class="srcline">Sources: <a href="https://www.unicog.org/publications/1-s2.0-S1364661311000738-main.pdf">Dehaene and Cohen, 2011</a>, <a href="https://news.mit.edu/brain-recycled-ability-read-0804">MIT News, 2020</a>, <a href="https://www.scientificamerican.com/article/your-brain-on-books/"><cite>Scientific American</cite></a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3704307">Dehaene in <cite>Cerebrum</cite></a>, <a href="https://ascd.org/el/articles/why-reading-is-not-a-natural-process">Lyon, 1998</a>.</p>
@@ -531,20 +669,20 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <figure class="jux">
         <svg viewBox="0 0 260 170" aria-hidden="true"><rect class="sk" x="30" y="20" width="200" height="130" rx="4"/><circle class="sk2" cx="30" cy="85" r="22"/><circle class="sk2" cx="230" cy="85" r="22"/><rect class="ln" x="62" y="48" width="136" height="9"/><rect class="ln" x="62" y="72" width="120" height="9"/><rect class="ln" x="62" y="96" width="132" height="9"/><rect class="ln" x="62" y="120" width="90" height="9"/></svg>
         <blockquote class="midq">“the show of wisdom without the reality”</blockquote>
-        <figcaption class="cap">What letters would give their readers, Socrates warns in Plato's <cite>Phaedrus</cite>. Plato wrote it down around 370 B.C.</figcaption>
+        <figcaption class="cap">What letters would give their readers, Socrates warns, retelling an Egyptian king's verdict in Plato's <cite>Phaedrus</cite>. Plato wrote it down around 370 B.C.</figcaption>
       </figure>
       <figure class="jux">
         <svg viewBox="0 0 260 170" aria-hidden="true"><rect class="sk" x="92" y="4" width="84" height="162" rx="14"/><rect class="ln" x="100" y="18" width="68" height="128" rx="4"/><rect class="sk2" x="108" y="30" width="44" height="18" rx="9"/><rect class="sk2" x="118" y="58" width="42" height="18" rx="9"/><rect class="sk2" x="108" y="86" width="52" height="18" rx="9"/></svg>
         <p class="midnum">1 in 3</p>
-        <figcaption class="cap">15-year-olds have had AI draft their writing, the OECD's PISA survey found in 2025.</figcaption>
+        <figcaption class="cap">of 15-year-olds have had AI draft their writing, in the OECD's 2025 PISA survey.</figcaption>
       </figure>
     </div>
     <div class="drawer" data-d="soc">
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
         <p>In the dialogue, the Egyptian king Thamus tells Theuth, the inventor of letters, that writing “will create forgetfulness in the learners' souls.” The quotations come from Benjamin Jowett's public-domain translations of Plato and, for Augustine, E.B. Pusey's.</p>
-        <p>PISA 2025 also found that about half of 15-year-olds use AI to learn every week, and that using it for writing went with lower reading scores. That is a correlation, not proof that AI caused the drop.</p>
-        <p class="srcline">Sources: <a href="https://www.gutenberg.org/ebooks/1636">Plato, <cite>Phaedrus</cite> (Project Gutenberg)</a>, <a href="https://ccel.org/ccel/augustine/confess.vii.iii.html">Augustine, <cite>Confessions</cite> VI.3</a>, <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i_73451bc5-en/full-report">OECD, PISA 2025</a>.</p>
+        <p>About half of 15-year-olds in the OECD use AI to learn every week. Education Week's analysis of the PISA data found that using it for writing went with lower reading scores, and the OECD reports that students who didn't use AI to draft writing outperformed those who did. Those are correlations, not proof that AI caused the drop.</p>
+        <p class="srcline">Sources: <a href="https://www.gutenberg.org/ebooks/1636">Plato, <cite>Phaedrus</cite> (Project Gutenberg)</a>, <a href="https://ccel.org/ccel/augustine/confess.vii.iii.html">Augustine, <cite>Confessions</cite> VI.3</a>, <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i_73451bc5-en/full-report">OECD, PISA 2025</a>, <a href="https://www.edweek.org/leadership/reading-ability-craters-on-international-exam-both-in-the-united-states-and-abroad/2026/09">Education Week, Sept. 2026</a>.</p>
       </div>
     </div>
   </section>
@@ -556,7 +694,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <div class="stack5" id="stack5">
         <p class="slab" style="--b:#FF6B1A;--r:-1.5deg"><b>Late 1700s</b><span><i>Lesesucht</i>, “reading addiction”</span></p>
         <p class="slab" style="--b:#FF4FA0;--r:1deg"><b>1955</b><span><cite>Why Johnny Can't Read</cite></span></p>
-        <p class="slab test" style="--b:#fff;--r:-.5deg"><b>1971</b><span>First national reading test</span></p>
+        <p class="slab test" style="--b:#fff;--r:-.5deg"><b>1971</b><span>The Nation's Report Card first tests reading</span></p>
         <p class="slab" style="--b:#C8FF3A;--r:1.5deg"><b>1983</b><span><cite>A Nation at Risk</cite></span></p>
         <p class="slab" style="--b:#FF6B1A;--r:-1deg"><b>2025–26</b><span>Teachers' videos</span></p>
       </div>
@@ -567,7 +705,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
     <div class="drawer" data-d="pile">
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
-        <p>In the second half of the 1700s, German writers argued over young people's appetite for novels, which critics called <i>Lesesucht</i>: an addiction, a fever or a mania. The historian Henning Wrage calls the debate the first important argument about media harming the young in modern times. Rudolf Flesch's <cite>Why Johnny Can't Read</cite> made the case for phonics in 1955. <cite>A Nation at Risk</cite>, a federal report, warned of “a rising tide of mediocrity” in 1983.</p>
+        <p>In the second half of the 1700s, German writers argued over young people's appetite for novels, which critics called <i>Lesesucht</i>: an addiction, a fever or a mania. The scholar Henning Wrage calls the debate the first important argument about media harming the young in modern times. Rudolf Flesch's <cite>Why Johnny Can't Read</cite> made the case for phonics in 1955. <cite>A Nation at Risk</cite>, a federal report, warned of “a rising tide of mediocrity” in 1983.</p>
         <p>The National Assessment of Educational Progress, known as the Nation's Report Card, first tested reading in 1971. Its long-term trend test has used largely the same kinds of questions since.</p>
         <p class="srcline">Sources: <a href="https://mon.uwpress.org/content/102/1/1">Wrage, <cite>Monatshefte</cite></a>, <a href="https://www.historytoday.com/node/53718"><cite>History Today</cite></a>, <a href="https://nces.ed.gov/nationsreportcard/ltt/interpreting_results.aspx">NCES</a>.</p>
       </div>
@@ -596,7 +734,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
           <blockquote class="bq">“I have seniors who simply cannot read, and seniors who cannot write.”</blockquote>
           <h3>Darius Williams</h3>
           <p>Career and technical education, Wheatley High School, Houston. August 2026.</p>
-          <p>Students at the school disputed his account, and the district pointed to Wheatley's first A rating.</p>
+          <p>Some students disputed his account. The district noted the school's first A rating and said some students enter high school far below grade level.</p>
           <a class="go" href="https://www.fox26houston.com/news/houston-teacher-students-read-write-2026-seniors" target="_blank" rel="noopener">FOX 26 coverage</a>
         </div>
       </article>
@@ -616,10 +754,10 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
         <p>Ms. L's numbers are her own count: 2 of about 110 students at grade level, 18 at a kindergarten level and 55 at a second- to fourth-grade level.</p>
-        <p>Williams's assignment was two paragraphs to read and one sentence to write. Students disputed his account to local public radio. Asked about the video, Houston's superintendent, Mike Miles, began with a question: “Is that new information?” Wheatley had received its seventh straight failing rating in 2019, which led to state intervention in 2023.</p>
+        <p>Williams's assignment was two paragraphs to read and one sentence to write. Students disputed his account to Texas Public Radio, though some said friends of theirs struggled. Houston ISD said some students enter high school significantly below grade level. Asked about the video, Houston's superintendent, Mike Miles, began with a question: “Is that new information?” Wheatley had received its seventh straight failing rating in 2019, which led to state intervention in 2023.</p>
         <p>Reports of Hannah's views ranged from more than 1 million to about 7 million. She later apologized.</p>
         <p>A WJLA fact check found that most children are not illiterate in the strict sense, but that most lack standard comprehension skills.</p>
-        <p class="srcline">Sources: <a href="https://dailydot.com/news/8th-grade-teacher-2-out-of-110-students-can-read/">Daily Dot</a>, <a href="https://www.aol.com/news/teacher-shocked-students-lack-basic-110000274.html">AOL</a>, <a href="https://www.upworthy.com/a-distraught-teacher-went-viral-because-his-students-couldnt-read/">Upworthy</a>, <a href="https://www.ktvu.com/news/houston-isd-superintendent-teachers-video-response">KTVU</a>, <a href="https://www.fox4news.com/news/teacher-quits-profession-viral-rant-how-ai-is-ruining-education">FOX 4</a>, <a href="https://moneywise.com/employment/this-young-us-teacher-just-quit-with-a-serious-warning-to-america-says-kids-cant-even-read-and-shes-lost-faith-in-some-of-them-heres-the-1-thing-crippling-her-classroom">Moneywise</a>, <a href="https://wjla.com/news/nation-world/fact-check-team-do-americas-kids-really-not-know-how-to-read-literacy-rates-education-comprehension-skills-national-assesment-educational-progress-tiktok-viral-students-classroom-teacher-shortages-economy-taxpayers-workforce-development-report-card">WJLA</a>.</p>
+        <p class="srcline">Sources: <a href="https://dailydot.com/news/8th-grade-teacher-2-out-of-110-students-can-read/">Daily Dot</a>, <a href="https://www.aol.com/news/teacher-shocked-students-lack-basic-110000274.html">AOL</a>, <a href="https://www.upworthy.com/a-distraught-teacher-went-viral-because-his-students-couldnt-read/">Upworthy</a>, <a href="https://www.ktvu.com/news/houston-isd-superintendent-teachers-video-response">KTVU</a>, <a href="https://www.tpr.org/news/2026-08-14/a-wheatley-high-school-teacher-claimed-his-students-couldnt-read-or-write-then-the-school-got-an-a-rating">Texas Public Radio</a>, <a href="https://www.ladbible.com/news/us-news/us-teacher-english-tiktok-viral-quits-pupils-school-319140-20250513">LADbible</a>, <a href="https://www.fox4news.com/news/teacher-quits-profession-viral-rant-how-ai-is-ruining-education">FOX 4</a>, <a href="https://moneywise.com/employment/this-young-us-teacher-just-quit-with-a-serious-warning-to-america-says-kids-cant-even-read-and-shes-lost-faith-in-some-of-them-heres-the-1-thing-crippling-her-classroom">Moneywise</a>, <a href="https://wjla.com/news/nation-world/fact-check-team-do-americas-kids-really-not-know-how-to-read-literacy-rates-education-comprehension-skills-national-assesment-educational-progress-tiktok-viral-students-classroom-teacher-shortages-economy-taxpayers-workforce-development-report-card">WJLA</a>.</p>
       </div>
     </div>
   </section>
@@ -630,10 +768,11 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
   </section>
   <section class="pg auto" data-pal="thesis" aria-label="The argument in three words">
     <dl class="words">
-      <div><dt>Can't</dt><dd>The weakest readers can't read well, and they have fallen further behind.</dd></div>
-      <div><dt>Don't</dt><dd>Nearly everyone reads less for fun than a generation ago, adults included.</dd></div>
-      <div><dt>Won't</dt><dd>The people with the power to fix it have reasons not to.</dd></div>
+      <div><dt>Can't</dt><dd>The weakest readers can't read well enough to keep up, and since 2012 they have fallen further behind. This part of the crisis is concentrated and recent, and the methods that fix it are known.</dd></div>
+      <div><dt>Don't</dt><dd>Far fewer people read for fun than a generation ago, adults included. This part reaches far more people, and nobody has a proven fix.</dd></div>
+      <div><dt>Won't</dt><dd>Many of the adults who could fix it have had reasons not to, from book sales to reputations, and some still do.</dd></div>
     </dl>
+    <p class="after">The last part follows the places where it is already turning around.</p>
   </section>
 </div>
 
@@ -646,6 +785,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <path class="tape" d="M24 196l26 26M50 196l-26 26" stroke-width="9"/>
     </svg>
     <h2 class="cv-t" id="h-cant">Can't</h2>
+    <p class="def">Nobody is born saying can't.</p>
     <p class="kick">How real is it?</p>
   </section>
 
@@ -655,8 +795,8 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <h2 class="h" id="h-split">Fifty years of 13-year-olds</h2>
       <div class="steps">
         <p class="lede st on">Since 1971, the federal government has tested 13-year-olds' reading on a scale of 0 to 500. The average has barely moved.</p>
-        <p class="lede st">At 256, the average 13-year-old can connect ideas and draw general conclusions from short passages about science, history or literature.</p>
-        <p class="lede st">The average hides a widening gap. The strongest 13-year-olds now outscore their 1971 counterparts, while the weakest do no better and have lost the most ground since 2012.</p>
+        <p class="lede st">At 256, the average 13-year-old can connect ideas and draw general conclusions from fairly long passages about science, history or literature.</p>
+        <p class="lede st">The average hides a widening gap. Since 2012 the weakest 13-year-olds have lost the most ground, and in 2023 they scored below the weakest readers of 1971. The strongest scored a little above theirs.</p>
       </div>
       <svg class="chart" id="c13" role="img" aria-label="Line chart of reading scores for 13-year-olds, 1971 to 2025, on a 0 to 500 scale. The average stays near 256. The strongest tenth rose from 300 in 1971 to 305 in 2023; the weakest tenth fell from 208 to 202."></svg>
       <div class="foot"><p class="srcline">Source: NAEP Long-Term Trend, NCES</p><button class="share" type="button" data-share="split">Copy link</button></div>
@@ -668,7 +808,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <div class="dbody" hidden>
         <p>The long-term trend test gave 13-year-olds an average of 255 in 1971, a peak of 263 in 2012 and 256 in both 2023 and 2025. In 2004 the test's format changed; the chart uses the revised score, 257.</p>
         <p>The score bands come from the test's own descriptions. At 200, students can understand, combine ideas and make inferences from short, uncomplicated passages. At 250, they can search for specific information, connect ideas and generalize about literature, science and social studies. At 300, they can find, understand, summarize and explain relatively complicated material.</p>
-        <p>The strongest and weakest tenths are the 90th and 10th percentiles. The lines show every published value from 1971 to 1996, then 2020 and 2023; the dashed stretch skips years not plotted here. In 2023 the 10th percentile scored 202, below its 1971 score of 208, and the commissioner of the National Center for Education Statistics, Peggy Carr, said so. From 2012 to 2020, the 10th percentile was the only group whose score changed significantly. In 2025, neither end changed significantly from 2023, and only the highest scorers remained significantly above 1971.</p>
+        <p>The strongest and weakest tenths are the 90th and 10th percentiles. The lines show every published value from 1971 to 1996, then 2020 and 2023; the dashed stretch skips years not plotted here. In 2023 the 10th percentile scored 202, below its 1971 score of 208, and the commissioner of the National Center for Education Statistics, Peggy Carr, said so. From 2012 to 2020, the 10th percentile was the only group whose score changed significantly. In 2025, no group changed significantly from 2023; compared with 1971, only the highest-achieving students scored significantly differently.</p>
         <p class="srcline">Sources: <a href="https://www.nationsreportcard.gov/ltt/2025/supporting-files/2025_technical_and_results_appendix_ltt.pdf">NCES, 2025 appendix</a>, <a href="https://nces.ed.gov/programs/digest/d97/d97t108.asp">NCES Digest, 1997</a>, <a href="https://prnewswire.com/news-releases/no-green-shoots-of-academic-recovery-as-202223-mathematics-reading-scores-of-13-year-olds-decline-301855926.html">NCES release, 2023</a>, <a href="https://prnewswire.com/news-releases/13-year-olds-reading-and-math-scores-decline-since-2012-9-year-olds-scores-did-not-change-301399251.html">NCES release, 2021</a>, <a href="https://nces.ed.gov/programs/digest/d16/tables/dt16_221.90.asp">NCES score-level descriptions</a>, <a href="https://blog.csba.org/naep-long-term-trends/">CSBA on 2025</a>.</p>
       </div>
     </div>
@@ -724,9 +864,62 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
         <p>The helper's habit has a name. Three-cueing taught children to work out a word from the picture, the sentence and the first letter instead of sounding it out. In a 2019 Education Week survey, about three in four teachers of kindergarten through second grade said they used it. At least 14 states now bar it.</p>
-        <p>Two shapes in the key stand for two letters at once, “sh” and “oo,” because each spells a single sound. Phonics teaches those pairs directly.</p>
+        <p>Three shapes in the key stand for two letters at once, “sh,” “oo” and “ch,” because each spells a single sound. Phonics teaches those pairs directly.</p>
+        <p>Researchers have described the bottleneck since the 1970s: once recognizing words becomes automatic, attention is free for meaning, but a reader still working out each word has little left over.</p>
         <div class="ph full-only"><p class="tag">Placeholder</p><p>Theo, 9, knew “the” and “and” by sight. Everything else took work. If he said the first sound with confidence, a grown-up often finished the word. By the bottom of the page the story had gotten away from him.</p><p class="tag">A composite. Interview to come: a parent or reading specialist.</p></div>
-        <p class="srcline">Sources: <a href="https://www.edweek.org/teaching-learning/more-states-are-taking-aim-at-a-controversial-early-reading-method/2025/04">Education Week, 2025</a>, <a href="https://www.edweek.org/teaching-learning/federal-science-of-reading-legislation-passes-the-house/2026/09">Education Week, 2026</a>.</p>
+        <p class="srcline">Sources: <a href="https://www.edweek.org/teaching-learning/more-states-are-taking-aim-at-a-controversial-early-reading-method/2025/04">Education Week, 2025</a>, <a href="https://www.edweek.org/teaching-learning/federal-science-of-reading-legislation-passes-the-house/2026/09">Education Week, 2026</a>, <a href="https://www.readingrockets.org/research-by-topic/toward-theory-automatic-information-process-reading">LaBerge and Samuels, 1974</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- why they stop trying: learned helplessness and the Matthew effect -->
+  <section class="pg wyr auto" id="words" data-pal="clay" aria-labelledby="h-lh">
+    <p class="kick">Why do they stop trying?</p>
+    <h2 class="h" id="h-lh">The <span class="nw">can't-do</span> attitude</h2>
+    <p class="lede" style="margin-top:.45em">Children who struggle early can learn to expect failure. In a 1980 study, poor readers rated their own ability low and showed the signs psychologists call learned helplessness.</p>
+    <p class="lede" style="margin-top:.7em">A child who avoids reading gets little practice, and the gap in practice between children is enormous.</p>
+    <figure class="hbars anim" id="wbars" role="img" aria-label="Words read in a year outside school by fifth graders. Twenty-one minutes of books a day came to about 1,823,000 words; 10 minutes, 622,000; 5 minutes, 282,000; 2 minutes, 106,000; 6 seconds, 8,000.">
+      <figcaption class="cap">Fifth graders' book reading outside school: minutes a day, and words a year</figcaption>
+      <div class="hb" style="--v:1"><span class="l">21 minutes a day</span><i></i><b>1,823,000</b></div>
+      <div class="hb" style="--v:.3412"><span class="l">10 minutes</span><i></i><b>622,000</b></div>
+      <div class="hb" style="--v:.1547"><span class="l">5 minutes</span><i></i><b>282,000</b></div>
+      <div class="hb" style="--v:.0581"><span class="l">2 minutes</span><i></i><b>106,000</b></div>
+      <div class="hb lo" style="--v:.0044"><span class="l">6 seconds</span><i></i><b>8,000</b></div>
+    </figure>
+    <div class="foot"><p class="srcline">Source: Anderson, Wilson and Fielding, 1988, from daily logs kept by 155 Illinois fifth graders</p><button class="share" type="button" data-share="words">Copy link</button></div>
+    <div class="prose" style="margin-top:clamp(24px,4vh,44px)"><p>Better readers read more, and reading more makes better readers. The psychologist Keith Stanovich called it the Matthew effect in reading, after the Gospel verse that promises more to those who already have.</p></div>
+    <div class="drawer" data-d="words">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>Irwin Butkowsky and Dale Willows compared children of differing reading ability. The poor readers, they wrote, displayed characteristics indicative of learned helplessness and low opinions of their own ability.</p>
+        <p>The reading-time figures come from a study in which 155 fifth graders in two Illinois towns logged their out-of-school activities every day for two to six months in the 1980s. Ranked by time spent on books, the child at the 90th percentile read about 21 minutes a day, the child at the 50th about 5, and the child at the 10th about 6 seconds. Words per year are the authors' estimates. Time spent reading books was the best predictor of how much a child grew as a reader from second to fifth grade, which is a correlation, not proof of cause.</p>
+        <p>Stanovich laid out the idea in 1986. A 2014 review of 25 years of studies found that the gap widens more reliably for some skills, such as decoding and vocabulary, than for reading overall.</p>
+        <div class="ph full-only"><p class="tag">Interview to come</p><p>A reading specialist on children who have stopped trying.</p></div>
+        <p class="srcline">Sources: <a href="https://doi.org/10.1037/0022-0663.72.3.408">Butkowsky and Willows, 1980</a>, <a href="https://core.ac.uk/download/4826438.pdf">Anderson, Wilson and Fielding</a>, <a href="https://www.readingrockets.org/resources/resource-library/matthew-effects-reading-some-consequences-individual-differences">Stanovich, 1986</a>, <a href="https://fis.uni-bamberg.de/handle/uniba/6412">Pfost et al., 2014</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the grown-ups -->
+  <section class="pg grown auto" id="grownups" data-pal="vellum" aria-labelledby="h-gu">
+    <p class="kick">Who else says can't?</p>
+    <h2 class="h" id="h-gu">The grown-ups</h2>
+    <div class="one"><p class="mega">11%</p><p class="cap">of early-grade teachers felt completely prepared to teach reading when they finished their training, in a 2019 survey</p></div>
+    <p class="lede" style="margin-top:.7em">Most of the teachers in that survey said they had learned what they know about teaching reading on the job.</p>
+    <p class="lede" style="margin-top:clamp(36px,7vh,80px)">At home, reading aloud falls off once children start school.</p>
+    <div class="vbars anim" id="ra" role="img" aria-label="Children read aloud to at home five to seven days a week: 51% of ages 0 to 5, 37% of ages 6 to 8, 16% of ages 9 to 11.">
+      <div class="vb" style="--v:.51"><b>51%</b><i></i><span>Ages 0–5</span></div>
+      <div class="vb" style="--v:.37"><b>37%</b><i></i><span>6–8</span></div>
+      <div class="vb" style="--v:.16"><b>16%</b><i></i><span>9–11</span></div>
+    </div>
+    <p class="srcline" style="margin-top:14px">Children read aloud to at home 5 to 7 days a week. Source: Scholastic Kids &amp; Family Reading Report, survey of 2022–23</p>
+    <div class="drawer" data-d="grownups">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The teacher figures come from an Education Week Research Center survey of about 670 kindergarten-through-second-grade and special-education teachers in 2019. Sixty-eight percent called their approach balanced literacy, and 22% chose explicit, systematic phonics.</p>
+        <p>Scholastic's survey of 1,724 parents and children was conducted by Fluent Research in December 2022 and January 2023. In the same survey, 46% of 6- to 8-year-olds said they read books for fun five or more days a week, against 15% of 15- to 17-year-olds. Scholastic sells children's books.</p>
+        <div class="ph full-only"><p class="tag">Interview to come</p><p>A parent on reading at home after school starts.</p></div>
+        <p class="srcline">Sources: <a href="https://www.edweek.org/teaching-learning/data-how-reading-is-really-being-taught/2019/12">Education Week, 2019</a>, <a href="https://www.edweek.org/teaching-learning/most-states-fail-to-measure-teachers-knowledge-of-the-science-of-reading-report-says/2021/03">Education Week, 2021</a>, <a href="https://www.scholastic.com/newsroom/all-news/press-release/scholastic-kids---family-reading-report--releases-new-data-to-su.html">Scholastic, 2024</a>, <a href="https://www.scholastic.com/newsroom/all-news/press-release/new-data-from-the-scholastic-kids---family-reading-report--finds.html">Scholastic, 2023</a>.</p>
       </div>
     </div>
   </section>
@@ -734,7 +927,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
   <!-- grades and scores -->
   <section class="pg grades auto" id="grades" data-pal="report" aria-labelledby="h-gr">
     <p class="kick">What happens as they move up?</p>
-    <h2 class="h" id="h-gr">Grades rise as scores fall</h2>
+    <h2 class="h" id="h-gr">Grades rose as scores fell</h2>
     <p class="lede" style="margin-top:.45em">From 2015 to 2024, the average GPA of high-school graduates who took the ACT rose from 3.23 to 3.43, while their average ACT score fell from 21.0 to 19.5.</p>
     <svg class="gchart" id="gChart" role="img" aria-label="Two lines, 2015 to 2024. Average GPA rises from 3.23 to 3.43. Average ACT score falls from 21.0 to 19.5."></svg>
     <div class="foot"><p class="srcline">Source: ACT Research Report R2514, July 2026. Grades are self-reported.</p><button class="share" type="button" data-share="grades">Copy link</button></div>
@@ -747,7 +940,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
         <p>ACT's figures cover graduating classes that took its test. In 2024, 42% of them did not report a GPA, and the number of test takers fell from 2.09 million in 2017 to 1.39 million in 2024, so the group changed over time. ACT sells tests and argues for test requirements. A federal study of real transcripts found the same direction: average GPA rose from 3.00 in 2009 to 3.11 in 2019 while 12th-grade national test scores did not improve.</p>
-        <p>The parent figures come from a Gallup survey for the nonprofit Learning Heroes of about 2,000 public-school parents. Seventy-nine percent said their child got mostly B's or better, and 64% called report cards an important measure. The two numbers above describe different groups of children; they are shown together, not as one measure.</p>
+        <p>The parent figures come from a Gallup survey for the nonprofit Learning Heroes of about 2,000 parents of K–12 students. Seventy-nine percent said their child got mostly B's or better, and 64% called report cards an important measure. The two numbers above describe different groups of children; they are shown together, not as one measure. Scoring below Basic is a high bar to miss: Basic itself means only partial mastery of fourth-grade work.</p>
         <p class="srcline">Sources: <a href="https://www.act.org/content/dam/act/unsecured/documents/r2514-high-school-grade-inflation-and-academically-discrepant-college-readiness-indicators-2026-07.pdf">ACT, 2026</a>, <a href="https://hechingerreport.org/proof-points-new-evidence-of-high-school-grade-inflation">Hechinger Report on the transcript study</a>, <a href="https://news.gallup.com/opinion/gallup/513947/parents-ask-questions-child-receives.aspx">Gallup</a>, <a href="https://bealearninghero.org/wp-content/uploads/2023/11/Learning-Heroes-Gallup-research_fact-sheet-1.pdf">Learning Heroes</a>, <a href="https://nationsreportcard.gov/reports/reading/2024/g4_8/">NAEP 2024</a>.</p>
       </div>
     </div>
@@ -788,7 +981,7 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
       <button class="more" type="button" aria-expanded="false">Show more</button>
       <div class="dbody" hidden>
         <p>Plan A: 12 × $150 + 6 × $60 = $2,160. Plan B: 12 × $110 + 6 × $200 = $2,520. Six visits at $200 come to $1,200, under the $1,500 deductible, so the $20 price never applies.</p>
-        <p>The OECD's lowest levels, Level 1 and below, describe adults who can read short texts and lists with clearly marked information but struggle to compare sources or find facts spread across a longer text. The U.S. share of adults at those levels rose from 19% in 2017 to 28% in 2023. Low health literacy goes with more hospital stays and more emergency care, a 2011 federal review found.</p>
+        <p>The OECD's lowest levels, Level 1 and below, describe adults who can read short texts and lists with clearly marked information but struggle to compare sources or find facts spread across a longer text. The U.S. share of adults at those levels rose from 19% in 2017 to 28% in 2023. Low health literacy goes with more hospital stays and more emergency care, a 2011 review funded by a federal health agency found.</p>
         <div class="ph full-only"><p class="tag">Placeholder</p><p>At 9, Jamie tracked the line with her finger and turned the page when the kid next to her did. At 13 she read the first paragraph, the last paragraph and the questions. She graduated a year late. At 22 a friend read her the emails that mattered.</p><p class="tag">A composite. Interview to come: an adult who learned to read late.</p></div>
         <p class="srcline">Sources: <a href="https://www.oecd.org/en/topics/sub-issues/adult-literacy-skills.html">OECD</a>, <a href="https://ies.ed.gov/learn/press-release/u-s-adults-score-par-international-average-literacy-skills-below-international-average-numeracy-and">NCES</a>, <a href="https://www.the74million.org/article/many-young-adults-barely-literate-yet-earned-a-high-school-diploma"><cite>The 74</cite></a>, <a href="https://pubmed.ncbi.nlm.nih.gov/21768583/">Berkman et al., 2011</a>.</p>
       </div>
@@ -802,32 +995,383 @@ main>:first-child,.part>:first-child{margin-top:0;clip-path:none}
   <nav class="next" aria-label="Next"><a href="#dont" data-pal="romance"><span class="n">Next</span><span class="t">Don't</span></a></nav>
 </div>
 
-<!-- ================= DON'T, WON'T, HOPE (built in Chat 2) ================= -->
+<!-- ================= DON'T ================= -->
 <div class="part" id="dont" data-part="dont">
   <section class="cover" data-pal="romance" aria-labelledby="h-dont">
-    <svg class="cv-art" viewBox="0 0 400 260" aria-hidden="true"><rect x="60" y="30" width="130" height="200" rx="4"/><rect x="210" y="30" width="130" height="200" rx="4"/><rect class="glow" x="224" y="52" width="102" height="156" rx="6"/></svg>
+    <svg class="cv-art" viewBox="0 0 400 260" aria-hidden="true"><rect x="60" y="30" width="130" height="200" rx="4"/><rect x="210" y="30" width="130" height="200" rx="4"/><rect class="glow" x="224" y="52" width="102" height="156" rx="6"/><path class="moon" d="M286 92a26 26 0 1 0 22 40a22 22 0 0 1-22-40Z"/></svg>
     <h2 class="cv-t" id="h-dont">Don't</h2>
+    <p class="def">Do not disturb.</p>
     <p class="kick">Why did reading for fun collapse?</p>
   </section>
-  <section class="pg tbc" data-pal="romance"><div class="ph big"><p class="tag">In progress</p><p>Reading for fun, kids and adults: built next.</p></div></section>
+
+  <!-- the shrinking stack -->
+  <section class="sc fun" id="fun" data-sc="fun" data-land=".95" data-pal="thesis" style="--len:2.6" aria-labelledby="h-fun">
+    <div class="stage">
+      <h2 class="h" id="h-fun">Reading for fun, age 13</h2>
+      <div class="funrow">
+        <svg class="stack" id="stack" role="img" aria-label="A stack of books that shrinks from 35 to 14. Each book stands for 1 in 100 13-year-olds who read for fun almost every day: 35 in 1984, 27 in 2012, 17 in 2020, 14 in 2023 and 14 in 2025."></svg>
+        <div class="funtxt">
+          <p class="mega" id="nFun" aria-hidden="true">35%</p>
+          <p class="lede" id="tFun" aria-live="polite">of 13-year-olds read for fun almost every day in 1984.</p>
+        </div>
+      </div>
+      <div class="foot"><p class="srcline">Each book: 1 in 100 13-year-olds. Dashed outlines: 1984. Source: NAEP Long-Term Trend, NCES</p><button class="share" type="button" data-share="fun">Copy link</button></div>
+    </div>
+  </section>
+  <section class="pg auto" data-pal="thesis" aria-label="Two more measures of reading for fun">
+    <div class="vs">
+      <div><p class="mega">31%</p><p class="cap">of 13-year-olds never or hardly ever read for fun in 2023, up from 22% in 2012</p></div>
+      <div><p class="mega">37%</p><p class="cap">of 9-year-olds read for fun almost every day in 2025, down from 53% in 2012</p></div>
+    </div>
+    <div class="drawer" data-d="fun">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The long-term trend survey asks 13-year-olds how often they read for fun on their own time. The share answering almost every day was 35% in 1984, 27% in 2012, 17% in 2020 and 14% in both 2023 and 2025.</p>
+        <p>Reading for fun goes with higher scores. In 2023, 51% of 13-year-olds at or above the 75th percentile read for fun at least once a week, against 28% of those below the 25th. “Reading for fun is strongly associated with higher achievement,” Peggy Carr of the National Center for Education Statistics said. The survey shows a link, not which causes which.</p>
+        <p class="srcline">Sources: <a href="https://www.arts.gov/stories/blog/2024/federal-data-reading-pleasure-all-signs-show-slump">NEA</a>, <a href="https://blog.csba.org/naep-long-term-trends/">CSBA on 2025</a>, <a href="https://www.schoollibraryjournal.com/story/NAEP-Long-Term-Trend-Results-Show-Drop-in-Reading-Math-Scores-13-year-olds"><cite>School Library Journal</cite></a>, <a href="https://njsba.org/?p=96740">NJSBA</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- grown-ups too: a book closes into a phone -->
+  <section class="sc romance" data-sc="romance" data-pal="romance" style="--len:2.2" aria-labelledby="h-rom">
+    <div class="stage">
+      <h2 class="h" id="h-rom">Grown-ups too</h2>
+      <svg class="morph" id="morph" viewBox="0 0 400 300" aria-hidden="true">
+        <rect class="bk-r" x="200" y="40" width="150" height="220" rx="4"/>
+        <rect class="bk-l" x="50" y="40" width="150" height="220" rx="4"/>
+        <rect class="glow" x="214" y="64" width="122" height="170" rx="6"/>
+      </svg>
+      <div class="romtxt">
+        <p class="lede">Fewer than one in six American adults reads for pleasure on a given day, down from more than one in four in 2004.</p>
+        <p class="srcline">Source: American Time Use Survey, analyzed in <cite>iScience</cite>, 2025</p>
+      </div>
+    </div>
+  </section>
+  <div class="drawer-band" data-pal="romance">
+    <div class="drawer" data-d="adults-fun">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The time-use figures are 28% in 2004 and 16% in 2023. Adults who still read spend slightly more time at it than readers did before.</p>
+        <p>The National Endowment for the Arts asks a different question: whether adults read at least one book for pleasure in the past year. In 2022, 48.5% did, down from 54.6% in 2012 and 61% in 1992. Women were more likely to than men, 56.6% to 40%.</p>
+        <p class="srcline">Sources: <a href="https://news.ufl.edu/2025/08/reading-for-pleasure-study/">University of Florida and UCL, <cite>iScience</cite></a>, <a href="https://www.arts.gov/sites/default/files/2022-SPPA-final.pdf">NEA, 2022</a>, <a href="https://www.amacad.org/humanities-indicators/public-life/book-reading-behavior">Humanities Indicators</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- always on -->
+  <section class="pg always auto" data-pal="night" aria-labelledby="h-on">
+    <p class="kick">What took its place?</p>
+    <h2 class="h" id="h-on">Always on</h2>
+    <div class="phones anim" role="img" aria-label="Two phones, filled to show the share of U.S. teens who say they are online almost constantly: 24% about a decade ago, 46% in 2024.">
+      <div class="phn" style="--v:.24"><b>24%</b><div class="body"><i></i></div><span>2014–15</span></div>
+      <div class="phn" style="--v:.46"><b>46%</b><div class="body"><i></i></div><span>2024</span></div>
+    </div>
+    <p class="cap" style="margin-top:14px">of U.S. teens say they are online almost constantly. Source: Pew Research Center</p>
+    <div class="prose" style="margin-top:clamp(24px,4vh,44px)"><p>Teachers describe what goes missing. More than half of third- through eighth-grade teachers told Education Week that their students' reading stamina had declined sharply, and some New York schools have swapped whole novels for excerpts.</p></div>
+    <div class="drawer" data-d="always">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>Pew surveyed 1,391 U.S. teens ages 13 to 17 in September and October 2024. Nearly half said they were online almost constantly, a share that has held for several years after doubling over the previous decade.</p>
+        <p>Reading for fun began falling decades before smartphones, and the steepest drop in 13-year-olds' scores began around 2012, when smartphones spread. Timing alone doesn't prove the phone did it. Across the OECD, students with more screen time and less reading for pleasure do worse on PISA's reading test, also a correlation.</p>
+        <p class="srcline">Sources: <a href="https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology-2024/">Pew Research Center, 2024</a>, <a href="https://www.edutopia.org/article/tools-to-boost-students-reading-stamina">Edutopia on the Education Week survey</a>, <a href="https://chalkbeat.org/newyork/2026/09/06/ny-students-reading-fewer-books/">Chalkbeat New York</a>, <a href="https://k12dive.com/news/from-science-to-screen-time-4-key-takeaways-from-the-latest-pisa-results/829867">K-12 Dive on PISA</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- all don'ts, no do's -->
+  <section class="pg rules auto" data-pal="report" aria-labelledby="h-rules">
+    <p class="kick">What do kids hear about reading?</p>
+    <h2 class="h" id="h-rules">All don'ts, no do's</h2>
+    <div class="sheet">
+      <p class="sheet-t">Reading homework</p>
+      <ol>
+        <li>Read for 20 minutes every night.</li>
+        <li>Write down the minutes.</li>
+        <li>Get a parent's signature.</li>
+        <li>Pick a book at the right level.</li>
+        <li>Pass the quiz to earn points.</li>
+        <li>Comics don't count.</li>
+      </ol>
+      <p class="tag">A composite of common rules, written for this page</p>
+    </div>
+    <p class="lede" style="margin-top:clamp(28px,5vh,56px)">In one experiment, second and third graders who had to keep a reading log lost interest in reading for fun, compared with classmates whose logs were optional.</p>
+    <div class="vs">
+      <div><p class="mega">91%</p><p class="cap">of children say their favorite books are the ones they picked out themselves</p></div>
+      <div><p class="mega">No. 1</p><p class="cap">best-selling children's fiction title of 2025 through September: a <cite>Dog Man</cite> comic</p></div>
+    </div>
+    <div class="prose" style="margin-top:clamp(28px,5vh,56px)"><p>Some of the don'ts come from outside the classroom. PEN America, a free-expression group, counted 6,870 cases of books removed or restricted in public schools in the 2024–25 school year, down from 10,046 the year before. In January 2025 the U.S. Department of Education called book bans a “hoax” and said districts were removing books that are age-inappropriate or sexually explicit.</p></div>
+    <div class="drawer" data-d="rules">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The reading-log study, by Sarah Pak and Allyson Weseley, assigned second and third graders a mandatory or a voluntary log and surveyed them at the start and two months later. Students with mandatory logs expressed declines in interest in and attitudes toward reading for fun compared with the voluntary group. It is one small study.</p>
+        <p>The 91% comes from Scholastic's 2015 survey of children ages 6 to 17. <cite>Dog Man: Big Jim Begins</cite>, by Dav Pilkey, was the top-selling children's fiction title in the first nine months of 2025, with more than 576,000 copies, according to Circana BookScan. Scholastic publishes <cite>Dog Man</cite>.</p>
+        <p>PEN America counts books pulled pending review and books restricted by grade as bans. The American Library Association recorded 821 attempts to censor library materials in 2024, down from 1,247 in 2023, and says most came from organized groups and officials rather than individual parents. Supporters of removals say they are keeping sexually explicit or age-inappropriate books out of schools, not banning ideas. When it called the bans a hoax, the Education Department dismissed 11 complaints filed under the previous administration.</p>
+        <p class="srcline">Sources: <a href="https://www.readingrockets.org/resources/resource-library/effect-mandatory-reading-logs-childrens-motivation-read">Pak and Weseley, 2012</a>, <a href="https://www.scholastic.com/newsroom/all-news/latest-kids---family-reading-report-from-scholastic-provides-ins.html">Scholastic, 2015</a>, <a href="https://www.publishersweekly.com/pw/by-topic/industry-news/financial-reporting/article/98811-print-book-sales-dip-0-9-in-first-nine-months-of-2025.html"><cite>Publishers Weekly</cite></a>, <a href="https://pen.org/?p=90045">PEN America</a>, <a href="https://www.ala.org/bbooks/censorship-numbers">ALA</a>, <a href="https://www.ed.gov/about/news/press-release/us-department-of-education-ends-bidens-book-ban-hoax">U.S. Department of Education</a>, <a href="https://edsurge.com/news/2025-02-03-new-education-department-officials-say-book-bans-are-a-hoax-teachers-disagree">EdSurge and <cite>The 19th</cite></a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- what it costs -->
+  <section class="pg buys auto" data-pal="chalk" aria-labelledby="h-buys">
+    <p class="kick">What does it cost?</p>
+    <h2 class="h" id="h-buys">What reading for fun buys</h2>
+    <p class="lede" style="margin-top:.45em">British children who read for pleasure at 10 and at 16 made more progress in vocabulary, spelling and math between those ages than classmates from similar homes who had matched their test scores at 5 and 10.</p>
+    <p class="lede" style="margin-top:.7em">The link was strongest for vocabulary, and it outweighed the link with their parents' education.</p>
+    <p class="lede" style="margin-top:clamp(36px,7vh,80px)">Fewer adults now read even one book a year.</p>
+    <div class="hbars anim slim" role="img" aria-label="Share of American adults who read at least one book for pleasure in the past year: 61% in 1992, 48.5% in 2022.">
+      <div class="hb" style="--v:.61"><span class="l">1992</span><i></i><b>61%</b></div>
+      <div class="hb" style="--v:.485"><span class="l">2022</span><i></i><b>48.5%</b></div>
+    </div>
+    <p class="srcline" style="margin-top:14px">Adults who read at least one book for pleasure in the past year. Source: National Endowment for the Arts</p>
+    <p class="lede" style="margin-top:clamp(28px,5vh,56px)">Publishers still sold 762 million print books in 2025, and sales rose for a second straight year.</p>
+    <div class="drawer" data-d="buys">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>Alice Sullivan and Matt Brown followed children born in Britain in 1970. Reading for pleasure went with more progress, but the study observed children rather than assigning them to read, so it shows a link, not proof of cause. A 2011 review of 99 studies found that reading for fun and reading skill rise together, feeding each other as children get older.</p>
+        <p>Print sales come from Circana BookScan, which tracks most U.S. retail sales. Young-adult fiction slipped in 2025, and total sales fell 3.1% in the first quarter of 2026.</p>
+        <div class="ph full-only"><p class="tag">Interview to come</p><p>A bookseller or librarian on who still buys books.</p></div>
+        <p class="srcline">Sources: <a href="https://cls.ucl.ac.uk/reading-for-pleasure-puts-children-ahead-in-the-classroom-study-finds/">UCL Centre for Longitudinal Studies</a>, <a href="https://discovery.ucl.ac.uk/id/eprint/10021113/3/Reading_for_pleasure_and_children_s_progress_in_vocabulary_and_maths_BERJ.pdf">Sullivan and Brown, 2015</a>, <a href="https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_919961738">Mol and Bus, 2011</a>, <a href="https://www.arts.gov/sites/default/files/2022-SPPA-final.pdf">NEA, 2022</a>, <a href="https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/99417-print-book-sales-rose-slightly-in-2025.html"><cite>Publishers Weekly</cite>, 2025 sales</a>, <a href="https://www.publishersweekly.com/pw/print/20260406/100067-first-quarter-print-sales-fell-3-1.html">first quarter of 2026</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- can it be fixed? -->
+  <section class="pg twelve auto" id="summer" data-pal="phonics" aria-labelledby="h-12">
+    <p class="kick">Can it be fixed?</p>
+    <h2 class="h" id="h-12">Twelve books a summer</h2>
+    <div class="books12 anim" aria-hidden="true"></div>
+    <p class="lede" style="margin-top:clamp(18px,3vh,32px)">In 17 high-poverty Florida schools, children who picked 12 books to keep each summer for three summers scored modestly higher on the state reading test than children who got none. The poorest children gained the most.</p>
+    <div class="drawer" data-d="summer">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>Richard Allington, Anne McGill-Franzen and colleagues randomly assigned 852 children to receive books and 478 to receive none. The effect on the state test was 0.14 standard deviations, and 0.21 for the poorest children: small, but measured in a randomized trial that the federal What Works Clearinghouse says meets its standards.</p>
+        <p>No program has yet turned around reading for fun across a whole country. The strongest evidence so far favors putting books in children's homes and letting them choose what to read.</p>
+        <p class="srcline">Sources: <a href="https://readinghalloffame.org/sites/default/files/summer_reading_setback_rdgpsych.pdf">Allington et al., 2010</a>, <a href="https://ies.ed.gov/ncee/WWC/Docs/QuickReview/sumread_092910.pdf">What Works Clearinghouse</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Next"><a href="#wont" data-pal="days"><span class="n">Next</span><span class="t">Won't</span></a></nav>
 </div>
 
+<!-- ================= WON'T ================= -->
 <div class="part" id="wont" data-part="wont">
   <section class="cover" data-pal="days" aria-labelledby="h-wont">
     <svg class="cv-art" viewBox="0 0 400 260" aria-hidden="true"><g class="holes"><circle cx="40" cy="200" r="22"/><circle cx="110" cy="170" r="22"/><circle cx="180" cy="140" r="22"/><circle cx="250" cy="110" r="22"/><circle cx="320" cy="80" r="22"/></g></svg>
     <h2 class="cv-t" id="h-wont">Won't</h2>
+    <p class="def">Where there's a will, there's a won't.</p>
     <p class="kick">Who profits from things as they are?</p>
   </section>
-  <section class="pg tbc" data-pal="days"><div class="ph big"><p class="tag">In progress</p><p>The money and the incentives: built next.</p></div></section>
+
+  <!-- the program sellers -->
+  <section class="pg money auto" id="money" data-pal="report" aria-labelledby="h-money">
+    <p class="kick">Where is the money?</p>
+    <h2 class="h" id="h-money">The program sellers</h2>
+    <p class="lede" style="margin-top:.45em">Heinemann, which publishes the reading programs of Lucy Calkins and of Irene Fountas and Gay Su Pinnell, had at least $1.6 billion in sales in the 2010s, APM Reports found.</p>
+    <figure class="hbars anim money-b" role="img" aria-label="Spending on Heinemann products over about a decade: New York City, 21 million dollars; Gwinnett County, Georgia, 14 million; Baltimore County, 11 million; Palm Beach County, 9 million.">
+      <figcaption class="cap">What school districts spent on Heinemann products over about a decade</figcaption>
+      <div class="hb" style="--v:1"><span class="l">New York City</span><i></i><b>$21M</b></div>
+      <div class="hb" style="--v:.667"><span class="l">Gwinnett County, Ga.</span><i></i><b>$14M</b></div>
+      <div class="hb" style="--v:.524"><span class="l">Baltimore County</span><i></i><b>$11M</b></div>
+      <div class="hb" style="--v:.429"><span class="l">Palm Beach County</span><i></i><b>$9M</b></div>
+    </figure>
+    <div class="foot"><p class="srcline">Source: APM Reports. Heinemann disputes its reporting.</p><button class="share" type="button" data-share="money">Copy link</button></div>
+    <div class="prose" style="margin-top:clamp(24px,4vh,44px)">
+      <p>Those programs taught three-cueing, the guessing the helper does in the decoder, as the podcast <cite>Sold a Story</cite> documented in 2022. Calkins revised her program that year to add more phonics. By 2023, schools' reported purchases from Heinemann had fallen about 75% from their 2019 peak.</p>
+      <p>Heinemann says the podcast “radically oversimplifies and misrepresents complex literacy issues” and misstates its finances. APM stands by its reporting.</p>
+    </div>
+    <div class="drawer" data-d="money">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>APM drew the $1.6 billion from the earnings reports of Heinemann's parent, Houghton Mifflin Harcourt, which stopped reporting Heinemann's revenue separately after 2013. In 2012, roughly half of Heinemann's sales came from Fountas and Pinnell products. Eighty-four large districts paid Heinemann at least $226 million. The private-equity firm Veritas Capital bought Houghton Mifflin Harcourt in 2022 for about $2.8 billion.</p>
+        <p>The purchase figures come from GovSpend data that APM called preliminary: about $234 million in 2019 and $58 million reported for 2023. Heinemann's lawyer told APM the podcast had caused the company enormous financial damage and demanded a retraction.</p>
+        <p>Some publishers have added a little phonics while keeping three-cueing and then claimed their materials meet new state laws, Kymyona Burk of the advocacy group ExcelinEd told Education Week.</p>
+        <p class="srcline">Sources: <a href="https://apmreports.org/story/2022/11/10/heinemann-sales-by-school-district">APM Reports, 2022</a>, <a href="https://www.apmreports.org/story/2024/04/30/publisher-heinemann-financial-trouble-science-of-reading">APM Reports, 2024</a>, <a href="https://www.heinemann.com/blog/heinemann-statement-in-response-to-apm-reports">Heinemann's response</a>, <a href="https://www.sec.gov/Archives/edgar/data/1580156/000119312522098302/d512024dex991.htm">HMH filing with the SEC</a>, <a href="https://www.edweek.org/teaching-learning/as-revised-lucy-calkins-curriculum-launches-educators-debate-if-changes-are-sufficient/2022/10">Education Week, 2022</a>, <a href="https://www.edweek.org/teaching-learning/more-states-are-taking-aim-at-a-controversial-early-reading-method/2025/04">Education Week, 2025</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- reasons not to: each card has the record and the reply -->
+  <section class="pg board auto" data-pal="days" aria-labelledby="h-board">
+    <p class="kick">Why won't anything change?</p>
+    <h2 class="h" id="h-board">Reasons not to</h2>
+    <p class="cap" style="margin-top:.6em">Ordered by strength of evidence, strongest first, each card gives the record and the reply.</p>
+    <div class="cards">
+      <article class="rcard">
+        <h3>Teacher colleges</h3>
+        <p class="rec">In 2023, a quarter of the elementary-teacher programs the National Council on Teacher Quality reviewed covered none of the five core parts of reading instruction, and nearly 1 in 10 still taught three-cueing.</p>
+        <p class="rep"><b>The reply</b> The National Education Policy Center called the review advocacy rather than valid research. By 2026, 53% of programs earned an A, up from 26%.</p>
+      </article>
+      <article class="rcard">
+        <h3>Lucy Calkins, Irene Fountas and Gay Su Pinnell</h3>
+        <p class="rec">Their programs taught three-cueing for years. Calkins once estimated her Units of Study were used in as many as one in four elementary schools. In 2024 two Massachusetts parents sued all three and their publishers, alleging they marketed the programs as research-backed without having done the research.</p>
+        <p class="rep"><b>The reply</b> Calkins revised her program in 2022 and says some of New York City's highest-achieving schools use it. The lawsuit's claims are allegations that no court has ruled on.</p>
+      </article>
+      <article class="rcard">
+        <h3>Teachers' unions</h3>
+        <p class="rec">Some unions opposed state bans on three-cueing, and the Massachusetts Teachers Association objected to the state's 2026 reading law.</p>
+        <p class="rep"><b>The reply</b> The unions argue the bans take away teachers' professional judgment.</p>
+      </article>
+    </div>
+    <div class="drawer" data-d="board">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>NCTQ reviewed 693 programs in 2023 and about 700 in 2026. Seventy-one programs declined to take part in 2026, 43 of which had earned an F in 2023.</p>
+        <p>In 2023 Teachers College at Columbia University said it would dissolve the Reading and Writing Project that Calkins had led since 1981; the work moved to her company. The Massachusetts lawsuit, Conley v. Calkins, was filed in December 2024 under the state's consumer-protection law.</p>
+        <p>Berkeley, Calif., kept Units of Study after a district review found it failed to teach foundational skills such as phonics, EdSource reported in 2024.</p>
+        <p class="srcline">Sources: <a href="https://www.edweek.org/teaching-learning/teaching-programs-fall-short-on-reading-instruction-review-claims/2023/06">Education Week, 2023</a>, <a href="https://nepc.colorado.edu/node/12837">NEPC</a>, <a href="https://www.edweek.org/teaching-learning/more-teacher-preparation-programs-follow-the-science-of-reading-but-some-still-lag/2026/06">Education Week, 2026</a>, <a href="https://www.educationnext.org/reading-wars-go-to-court-balanced-literacy-parents-sue-authors-publishers-columbia/"><cite>Education Next</cite> on the lawsuit</a>, <a href="https://www.edweek.org/teaching-learning/teachers-college-to-dissolve-lucy-calkins-reading-and-writing-project/2023/09">Education Week on Teachers College</a>, <a href="https://edsource.org/2024/berkeley-schools-use-a-discredited-reading-curriculum-why-is-it-still-in-classrooms/704503">EdSource</a>, <a href="https://www.edweek.org/teaching-learning/more-states-are-taking-aim-at-a-controversial-early-reading-method/2025/04">Education Week on the unions</a>, <a href="https://www.wbur.org/news/2026/06/26/early-literacy-reading-legislation-massachusetts">WBUR</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- status: won't fix -->
+  <section class="pg wontfix auto" id="wontfix" data-pal="night" aria-labelledby="h-wf">
+    <p class="kick">Who profits from kids' attention?</p>
+    <h2 class="h" id="h-wf"><span class="tick">Status:</span> Won't fix</h2>
+    <p class="lede" style="margin-top:.45em">Six social-media platforms took in an estimated $11 billion in 2022 from advertising to U.S. users under 18, researchers at Harvard calculated.</p>
+    <figure class="hbars anim" role="img" aria-label="Estimated share of each platform's 2022 U.S. ad revenue that came from users under 18: Snapchat 41%, TikTok 35%, YouTube 27%, Instagram 16%.">
+      <figcaption class="cap">Estimated share of each platform's 2022 U.S. ad revenue that came from users under 18</figcaption>
+      <div class="hb" style="--v:.41"><span class="l">Snapchat</span><i></i><b>41%</b></div>
+      <div class="hb" style="--v:.35"><span class="l">TikTok</span><i></i><b>35%</b></div>
+      <div class="hb" style="--v:.27"><span class="l">YouTube</span><i></i><b>27%</b></div>
+      <div class="hb" style="--v:.16"><span class="l">Instagram</span><i></i><b>16%</b></div>
+    </figure>
+    <p class="srcline" style="margin-top:14px">Source: Raffoul et al., <cite>PLOS ONE</cite>, 2023. A model estimate; the platforms don't report revenue by age.</p>
+    <blockquote class="midq" style="margin-top:clamp(28px,5vh,56px)">“overwhelming financial incentives”</blockquote>
+    <p class="cap" style="margin-top:.4em">to keep delaying steps that would protect children, the study's authors wrote</p>
+    <div class="drawer" data-d="wontfix">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The estimate covers Facebook, Instagram, Snapchat, TikTok, X and YouTube: about $2.1 billion from children 12 and under and $8.6 billion from teens 13 to 17. The researchers built it from survey and market data because the companies don't disclose users' ages or revenue by age.</p>
+        <p>The companies have studied their effect on teens. A 2019 slide from Meta's own researchers said, “We make body image issues worse for one in three teen girls,” <cite>The Wall Street Journal</cite> reported in 2021. The company said the research showed its commitment to understanding hard issues young people face.</p>
+        <p class="srcline">Sources: <a href="https://hsph.harvard.edu/news/social-media-platforms-generate-billions-in-annual-ad-revenue-from-u-s-youth">Harvard T.H. Chan School of Public Health</a>, <a href="https://news.harvard.edu/gazette/story/2023/12/social-media-platforms-make-11b-in-ad-revenue-from-u-s-teens/"><cite>Harvard Gazette</cite></a>, <a href="https://docs.house.gov/meetings/IF/IF00/20210913/114039/HMKP-117-IF00-20210913-SD129.pdf"><cite>Wall Street Journal</cite>, in the congressional record</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the students who sued -->
+  <section class="pg sued auto" id="detroit" data-pal="vellum" aria-labelledby="h-sued">
+    <p class="kick">What does the failure cost?</p>
+    <h2 class="h" id="h-sued">The students who sued</h2>
+    <p class="lede" style="margin-top:.45em">In 2016, seven Detroit students sued the state of Michigan, which had controlled their school district for years, for failing to teach them to read. At one high school, their complaint said, a ninth- and tenth-grade class read a fourth-grade book because the students couldn't manage harder ones and it was the only book on hand.</p>
+    <ol class="docket anim">
+      <li><b>April 2020</b><span>A federal appeals panel ruled that children have a right to a basic education, meaning a chance to learn to read.</span><i class="stamp">Recognized</i></li>
+      <li><b>May 2020</b><span>Michigan settled, paying $280,000 to the seven students and $2.72 million for literacy programs in Detroit.</span></li>
+      <li><b>May 2020</b><span>The full appeals court voted to rehear the case, which wiped out the ruling. No precedent stands.</span><i class="stamp red">Vacated</i></li>
+    </ol>
+    <div class="drawer" data-d="detroit">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The case, Gary B. v. Whitmer, was first filed against Gov. Rick Snyder. The lead plaintiff, Jamarria Hall, rode a city bus nearly two hours each way to Osborn High School. The settlement also committed Gov. Gretchen Whitmer to propose $94.4 million for Detroit literacy programs, which needed the Legislature's approval. “Students in Detroit faced obstacles to their education that inhibited their ability to read,” Whitmer said.</p>
+        <div class="ph full-only"><p class="tag">Interview to come</p><p>An adult who was passed along without learning to read.</p></div>
+        <p class="srcline">Sources: <a href="https://www.michigan.gov/whitmer/news/press-releases/2020/05/14/governor-whitmer-and-plaintiffs-announce-settlement-in-landmark-gary-b--literacy-case">Office of Gov. Whitmer</a>, <a href="https://www.chalkbeat.org/detroit/2020/5/14/21258964/whitmer-94-4-million-literacy-lawsuit-settlement">Chalkbeat Detroit, settlement</a>, <a href="https://www.chalkbeat.org/detroit/2020/6/10/21287272/detroit-lawsuit-ends-without-right-read-precedent">Chalkbeat Detroit, no precedent</a>, <a href="https://cbsnews.com/detroit/news/michigan-settles-right-to-education-lawsuit-after-court-rules-it-a-constitutional-right">CBS Detroit</a>, <a href="https://www.chalkbeat.org/detroit/2023/10/31/23935510/detroit-right-to-read-literacy-settlement-jamarria-hall/">Chalkbeat Detroit, 2023</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Next"><a href="#hope" data-pal="phonics"><span class="n">Next</span><span class="t">Hope</span></a></nav>
 </div>
 
+<!-- ================= THE LAST PART (title set in build.py) ================= -->
 <div class="part" id="hope" data-part="hope">
   <section class="cover" data-pal="phonics" aria-labelledby="h-hope">
     <svg class="cv-art" viewBox="0 0 400 260" aria-hidden="true"><g class="cards"><rect x="20" y="60" width="110" height="150" rx="10"/><rect x="145" y="40" width="110" height="150" rx="10"/><rect x="270" y="60" width="110" height="150" rx="10"/></g></svg>
     <h2 class="cv-t" id="h-hope">Hope</h2>
     <p class="kick">What works?</p>
   </section>
-  <section class="pg tbc" data-pal="phonics"><div class="ph big"><p class="tag">In progress</p><p>What works, the ending and the credits: built next.</p></div></section>
+
+  <!-- Mississippi -->
+  <section class="pg miss auto" id="mississippi" data-pal="early" aria-labelledby="h-miss">
+    <h2 class="h" id="h-miss">Plot twist</h2>
+    <p class="lede" style="margin-top:.45em">In 2013, Mississippi's fourth graders ranked second to last in the country in reading. In 2024 they scored above the national average for the first time, after a 2013 state law that, among other changes, holds back third graders who don't pass a reading test.</p>
+    <figure class="hbars dotrows anim" role="img" aria-label="Score of the weakest tenth of fourth graders on the national reading test: Mississippi 157 in 2005, the United States 158 in 2024, Mississippi 170 in 2024.">
+      <figcaption class="cap">Score of the weakest tenth of fourth-grade readers. Dots sit on a stretch of the scale from 150 to 180.</figcaption>
+      <div class="hb" style="--v:.233"><span class="l">Mississippi, 2005</span><i></i><b>157</b></div>
+      <div class="hb us" style="--v:.267"><span class="l">U.S., 2024</span><i></i><b>158</b></div>
+      <div class="hb ms" style="--v:.667"><span class="l">Mississippi, 2024</span><i></i><b>170</b></div>
+    </figure>
+    <div class="foot"><p class="srcline">Source: NAEP reading, grade 4</p><button class="share" type="button" data-share="mississippi">Copy link</button></div>
+    <p class="lede" style="margin-top:clamp(28px,5vh,56px)">Louisiana became the only state whose fourth graders scored higher in reading in 2024 than in 2019.</p>
+    <div class="drawer" data-d="miss">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>Mississippi's 2024 fourth-grade average was 219, against 215 nationally. Adjusted for students' backgrounds, the Urban Institute ranks it first in the country. Its strongest tenth also rose 13 points from 2005, to 262. The gains fade by eighth grade.</p>
+        <p>Holding children back is the most debated piece. Boston University researchers found that Mississippi third graders who were held back just below the cutoff scored substantially higher in sixth-grade reading, with no effect on absences. Older research was mixed, and a 2018 study tied holding back elementary students to higher odds of dropping out. A former state literacy official said retention alone would not have worked.</p>
+        <p class="srcline">Sources: <a href="https://www.mississippifirst.org/contextualizing-mississippis-2024-naep-scores/">Mississippi First</a>, <a href="https://www.the74million.org/article/the-south-surges-academically-in-alternative-view-of-national-exam/"><cite>The 74</cite> on the Urban Institute</a>, <a href="https://theweek.com/education/mississippi-youth-literacy-education-ranking"><cite>The Week</cite></a>, <a href="https://www.kqed.org/mindshift/66195/southern-states-boost-early-reading-but-gains-stall-in-middle-school">KQED</a>, <a href="https://excelined.org/wepc_msretentionpolicybrief_2023/">Wheelock Educational Policy Center</a>, <a href="https://www.ecs.org/early-grade-literacy-is-third-grade-retention-effective/">Education Commission of the States</a>, <a href="https://www.nagb.gov/powered-by-naep/the-2024-nations-report-card/10-takeaways-from-2024-naep-results">NAGB</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the bottom rose first -->
+  <section class="pg nine auto" data-pal="chalk" aria-labelledby="h-nine">
+    <h2 class="h" id="h-nine">The bottom rose first</h2>
+    <p class="lede" style="margin-top:.45em">From 2022 to 2025, the weakest 9-year-old readers gained the most on the national long-term test.</p>
+    <div class="vbars anim gains" role="img" aria-label="Change in reading score for 9-year-olds from 2022 to 2025: weakest tenth up 9 points, weakest quarter up 7, strongest tenth up 1.">
+      <div class="vb" style="--v:1"><b>+9</b><i></i><span>Weakest tenth</span></div>
+      <div class="vb" style="--v:.778"><b>+7</b><i></i><span>Weakest quarter</span></div>
+      <div class="vb" style="--v:.111"><b>+1</b><i></i><span>Strongest tenth</span></div>
+    </div>
+    <p class="srcline" style="margin-top:14px">Change in score, 2022 to 2025, age 9. Source: NAEP Long-Term Trend</p>
+    <div class="drawer" data-d="nine">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The average for 9-year-olds rose from 215 to 218, nearly back to its pre-pandemic level and not significantly different from 2020. Thirteen-year-olds did not improve over the same years.</p>
+        <p class="srcline">Sources: <a href="https://blog.csba.org/naep-long-term-trends/">CSBA</a>, <a href="https://www.edweek.org/leadership/reading-and-math-scores-rise-for-younger-kids-stall-for-teens/2026/06">Education Week, 2026</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the laws caught up -->
+  <section class="pg laws auto" data-pal="page" aria-labelledby="h-laws">
+    <h2 class="h" id="h-laws">The laws caught up</h2>
+    <div class="tiles anim" id="tiles" role="img" aria-label="51 tiles for the 50 states and Washington, D.C. Forty-four are filled: 43 states and D.C. with reading laws or policies since 2013."></div>
+    <p class="cap" style="margin-top:10px">Each square: a state or D.C. Filled: passed a reading law or policy since 2013.</p>
+    <p class="lede" style="margin-top:clamp(18px,3vh,32px)">Since 2013, 43 states and Washington, D.C., have passed laws or policies promoting evidence-based reading instruction.</p>
+    <div class="vs">
+      <div><p class="mega">53%</p><p class="cap">of teacher-preparation programs earned an A for reading from NCTQ in 2026, up from 26% in 2023</p></div>
+      <div><p class="mega">36</p><p class="cap">states ban or limit phones in school, by Ballotpedia's count in August 2026</p></div>
+    </div>
+    <div class="drawer" data-d="laws">
+      <button class="more" type="button" aria-expanded="false">Show more</button>
+      <div class="dbody" hidden>
+        <p>The count of laws comes from Education Week's tracker, as of August 2026. At least 14 states require schools to stop using materials that include three-cueing, by Education Week's count; ExcelinEd, using a broader definition, counted 20. A federal bill that bars three-cueing in grant-funded instruction passed the House in September 2026. Massachusetts passed its own law in June 2026.</p>
+        <p>Use of Fountas and Pinnell's products has fallen: 16% of teachers in a 2026 Fordham Institute survey used them, down from one of the most common choices in 2019. In all, 45 states have laws or formal policies on phones in school.</p>
+        <p class="srcline">Sources: <a href="https://www.edweek.org/teaching-learning/which-states-have-passed-science-of-reading-laws-whats-in-them/2022/07">Education Week tracker</a>, <a href="https://www.edweek.org/teaching-learning/federal-science-of-reading-legislation-passes-the-house/2026/09">Education Week, Sept. 2026</a>, <a href="https://www.bushcenter.org/publications/monthly-education-update-april-1-2026/">Bush Institute on ExcelinEd's count</a>, <a href="https://www.edweek.org/teaching-learning/more-teacher-preparation-programs-follow-the-science-of-reading-but-some-still-lag/2026/06">Education Week on NCTQ</a>, <a href="https://edweek.org/teaching-learning/how-the-science-of-reading-is-reshaping-teaching-what-the-data-say/2026/04">Education Week, April 2026</a>, <a href="https://www.newsweek.com/map-states-cracking-down-cellphones-schools-12314151"><cite>Newsweek</cite> on Ballotpedia</a>, <a href="https://www.wbur.org/news/2026/06/26/early-literacy-reading-legislation-massachusetts">WBUR</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- a bend in the line -->
+  <section class="pg bend auto" data-pal="romance" aria-labelledby="h-bend">
+    <h2 class="h" id="h-bend">A bend in the line</h2>
+    <p class="lede" style="margin-top:.45em">In 2026, during Britain's National Year of Reading, the share of 8- to 18-year-olds who enjoy reading in their free time rose for the first time in five years.</p>
+    <div class="vs">
+      <div><p class="mega">36.1%</p><p class="cap">enjoy reading in their free time, up from 32.7% in 2025</p></div>
+      <div><p class="mega">20.3%</p><p class="cap">read daily, up from 18.7%</p></div>
+    </div>
+    <p class="srcline" style="margin-top:14px">Source: National Literacy Trust, U.K.</p>
+    <div class="ph full-only big" style="margin-top:clamp(28px,5vh,56px)"><p class="tag">Interview to come</p><p>A teacher whose students started reading again.</p></div>
+  </section>
+
+  <!-- the ending: CAN'T drops its 'T -->
+  <section class="sc fin" id="end" data-sc="fin" style="--len:2.6" aria-label="The ending">
+    <div class="stage">
+      <h2 class="gtitle" id="gEnd" aria-label="The kids can read"></h2>
+      <p class="lets" id="lets">Let's read.</p>
+    </div>
+  </section>
+
+  <!-- credits -->
+  <section class="pg credits auto" id="credits" data-pal="night" aria-labelledby="h-cred">
+    <h2 class="h" id="h-cred">Sources and notes</h2>
+    <div class="about">
+      <h3>About this draft</h3>
+      <p>A working draft by Danny Rosenberg. Interviews with teachers, parents and readers are still to come, and the full version marks where they will go. Composite characters and sample tasks written for this page are labeled.</p>
+      <p>Every figure links to its source under “Show more.” The opening and Can't were checked against their sources on Nov. 30, 2026; the rest awaits the same check.</p>
+    </div>
+    <div class="srcs" id="srcs"></div>
+  </section>
 </div>
 
 </main>
@@ -1059,7 +1603,7 @@ function qDraw(){
   for(let i=0;i<N;i++){const q=(i+.5)/N*100,y=base-drop(q)*s*qT,pth=kid(step*(i+.5),y,kw,kh)+' ';
     const pin=PCT.some(([pp])=>Math.abs(q-pp)<50/N);if(pin)hi+=pth;else d+=pth;}
   if(qT>.96)PCT.forEach(([pp,dv])=>{if(pp===25||pp===75)return;const i=Math.min(N-1,Math.floor(pp/100*N)),x=step*(i+.5),y=base-dv*s+fs*1.7;
-    const a=pp===10?'start':pp===90?'end':'middle';labs+=`<text class="dv" x="${a==='start'?x-kw/2:a==='end'?x+kw/2:x}" y="${y}" text-anchor="${a}">${dv===0?'0':'−'+Math.abs(dv)}</text>`;});
+    const a=pp===10?'start':pp===90?'end':'middle';labs+=`<text class="dv" x="${a==='start'?x-kw/2:a==='end'?x+kw/2:x}" y="${y}" text-anchor="${a}">${dv===0?'≈ same':'−'+Math.abs(dv)}</text>`;});
   queue.innerHTML=`<rect class="tape" x="0" y="${base}" width="${W}" height="6"/>
     <text class="yr" x="0" y="${top-14}">${qT<.5?'1992':'2024'}</text>
     <path class="kid" d="${d}"/><path class="kid pin" d="${hi}"/>${labs}
@@ -1155,6 +1699,58 @@ else new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){gC.cl
 (()=>{const g=$('#grid100');let o='';const w=26,h=58,cols=20;
   for(let i=0;i<100;i++){const c=i%cols,r=Math.floor(i/cols);o+=`<path class="kid${i<16?' a':i<25?' b':''}" d="${kid(16+c*36,70+r*72,w,h)}"/>`;}
   g.setAttribute('viewBox','0 0 724 368');g.innerHTML=o;})();
+
+/* ---------- grow-on-arrival graphics ---------- */
+const anims=$$('.anim');
+if(RM||!('IntersectionObserver'in window))anims.forEach(a=>a.classList.add('on'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.35});anims.forEach(a=>io.observe(a));}
+
+/* ---------- Don't: the shrinking stack ---------- */
+const FUN=[[1984,35],[2012,27],[2020,17],[2023,14],[2025,14]];
+const stack=$('#stack');
+(()=>{const rnd=mkRnd(3),cols=['#000','#E0201B','#2347D9','#000','#fff'];let out='';
+  let gh='';for(let i=0;i<35;i++){const w=230+rnd()*110,x=200-w/2+(rnd()-.5)*26,y=392-(i+1)*11.2;gh+=`<rect class="gh" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="2"/>`;out+=`<rect class="bk" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="2" fill="${cols[i%5]}"${i%5===4?' stroke="#000" stroke-width="2.5"':''}/>`;}
+  stack.setAttribute('viewBox','0 0 400 400');stack.innerHTML=gh+out;})();
+const books=$$('.bk',stack);let funI=-1;
+SC.fun=p=>{const i=Math.min(4,Math.floor(clamp((p-.06)*1.3)*5));if(i===funI)return;funI=i;const[y,v]=FUN[i];
+  books.forEach((b,n)=>b.classList.toggle('gone',n>=v));$('#nFun').textContent=v+'%';
+  $('#tFun').textContent=`of 13-year-olds read for fun almost every day in ${y}${i===4?', down from 35% in 1984':''}.`;if(i)pop($('#nFun'));};
+
+/* ---------- Don't: a book closes into a phone ---------- */
+const mo=$('#morph'),bl=$('.bk-l',mo),br=$('.bk-r',mo),gl=$('.glow',mo);
+SC.romance=p=>{
+  const a=clamp((p-.05)/.4),b=clamp((p-.5)/.35);
+  bl.setAttribute('transform',`translate(200 0) scale(${(1-2*a).toFixed(3)} 1) translate(-200 0)`);
+  const rx=(4+b*24).toFixed(1),col=b>0?`rgb(${Math.round(90*(1-b))},0,${Math.round(32*(1-b))})`:'#5A0020';
+  [bl,br].forEach(r=>{r.setAttribute('rx',rx);r.style.fill=col;});
+  gl.style.opacity=b.toFixed(2);
+  mo.style.transform=`translateX(${(-a*18.75).toFixed(2)}%)`;
+};
+
+/* ---------- Don't: twelve books ---------- */
+(()=>{const r=mkRnd(5),C=['#000','#E0201B','#2347D9','#fff','#000','#2347D9'];
+  $('.books12').innerHTML=Array.from({length:12},(_,i)=>`<i style="--i:${i};--h:${(62+r()*38).toFixed(0)}%;--c:${C[i%6]}"></i>`).join('');})();
+
+/* ---------- the last part: 51 squares, 44 filled ---------- */
+(()=>{const t=$('#tiles');const r=mkRnd(9),ix=[...Array(51).keys()];for(let i=50;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}
+  const lit=new Set(ix.slice(0,44));t.innerHTML=Array.from({length:51},(_,i)=>`<i style="--i:${i}"${lit.has(i)?' class="y"':''}></i>`).join('');})();
+
+/* ---------- the ending: CAN'T drops its 'T ---------- */
+const eCells=buildWord($('#gEnd'),['THE','KIDS',"CAN'T",'READ']);
+const eDrop=$$('.gword:nth-child(3) .cell',$('#gEnd')).slice(3);
+SC.fin=p=>{
+  const k=Math.floor(clamp(p/.4)*(eCells.length+.99));
+  eCells.forEach((c,i)=>c.classList.toggle('on',i<k));
+  const d=p>.5;eDrop.forEach(c=>{c.classList.toggle('drop',d);c.classList.toggle('gone',d);});
+  $('#lets').classList.toggle('on',p>.68);
+};
+
+/* ---------- credits: every source link on the page, grouped by part ---------- */
+(()=>{const box=$('#srcs');if(!box)return;const seen=new Set();let html='';
+  parts.forEach(pt=>{const name=($(`[data-nav="${pt.dataset.part}"]`)||{}).textContent||'';const items=[];
+    $$('.srcline a',pt).forEach(a=>{const h=a.href;if(seen.has(h))return;seen.add(h);items.push(`<li><a href="${h}">${a.innerHTML}</a></li>`);});
+    if(items.length)html+=`<h3>${name}</h3><ul>${items.join('')}</ul>`;});
+  box.innerHTML=html;})();
 
 /* ---------- quizzes: visual answers only ---------- */
 $$('.quiz').forEach(q=>$$('.opt',q).forEach(o=>o.addEventListener('click',()=>{

@@ -21,7 +21,7 @@ TYPE_JS='''(minBody)=>{
   let fs=parseFloat(cs.fontSize);
   if(el instanceof SVGElement){const m=el.getScreenCTM();if(m)fs*=Math.hypot(m.a,m.b);}
   if(fs<17.95)bad.push(el.tagName+'.'+(el.className.baseVal??el.className)+' '+fs.toFixed(1)+' "'+t.textContent.trim().slice(0,24)+'"');}
- document.querySelectorAll('.prose p,.lede,.dbody>p:not(.srcline),.tcard p:not(.big):not(.cap),.words dd').forEach(el=>{
+ document.querySelectorAll('.prose p,.lede,.dbody>p:not(.srcline),.tcard p:not(.big):not(.cap),.words dd,.rcard p,.docket span,.about p,.sheet li').forEach(el=>{
   if(!el.offsetParent)return;const fs=parseFloat(getComputedStyle(el).fontSize);if(fs<minBody-.05)body.push(el.className+' '+fs+' "'+el.textContent.trim().slice(0,24)+'"');});
  return [bad.slice(0,8),body.slice(0,8)];}'''
 
@@ -76,8 +76,18 @@ async def run(b,vw,touch,rm=False):
         check('split draws strongest and weakest lines',await J("document.querySelectorAll('#c13 .hi').length>0&&document.querySelectorAll('#c13 .lo').length>0"))
         for p in (.1,.4,.7,.95): await go(pg,'#seniors',p,wait=120)
         check('seniors end in 2024 with three labels',await J("[document.querySelector('#queue .yr').textContent,document.querySelectorAll('#queue .dv').length].join()")=='2024,3')
+        for p in (.1,.3,.5,.7,.95): await go(pg,'#fun',p,wait=150)
+        await pg.wait_for_timeout(500)
+        check('fun stack ends at 14 books and 14%',await J("[document.querySelectorAll('#stack .bk:not(.gone)').length,document.getElementById('nFun').textContent].join()")=='14,14%')
+        for p in (.2,.5,.8,.98): await go(pg,'.sc.romance',p,wait=150)
+        check('the book closes into a phone',await J("+document.querySelector('#morph .glow').style.opacity>.9"))
+        for p in (.1,.3,.5,.7,.95): await go(pg,'#end',p,wait=200)
+        await pg.wait_for_timeout(900)
+        check("ending: CAN'T drops its 'T and Let's read appears",await J("document.querySelectorAll('#gEnd .cell.gone').length===2&&document.getElementById('lets').classList.contains('on')&&[...document.querySelectorAll('#gEnd .cell')].filter(c=>!c.classList.contains('gone')).every(c=>c.classList.contains('on'))"))
+        await go(pg,'#wbars',dy=-100,wait=600)
+        check('bars grow when they arrive',await J("document.getElementById('wbars').classList.contains('on')"))
         # every pinned stage's content fits inside the stage
-        for sel in ('#history','.sc.brain','#split','#seniors'):
+        for sel in ('#history','.sc.brain','#split','#seniors','#fun','.sc.romance','#end'):
             await go(pg,sel,.95,wait=200)
             over=await J(f"()=>{{const s=document.querySelector('{sel} .stage');const r=s.getBoundingClientRect();return [...s.children].filter(c=>c.getBoundingClientRect().bottom>r.bottom+1).map(c=>c.className.baseVal??c.className)}}")
             check(f'{sel} fits its screen',not over,str(over))
@@ -85,6 +95,9 @@ async def run(b,vw,touch,rm=False):
         check('reduced motion: pinned scenes collapse',await J("[...document.querySelectorAll('.sc')].every(s=>s.offsetHeight<innerHeight*2.2)"))
         check('reduced motion: all step text visible',await J("[...document.querySelectorAll('.steps .st')].every(s=>getComputedStyle(s).opacity==='1')"))
 
+    check('51 squares, 44 filled',await J("[document.querySelectorAll('#tiles i').length,document.querySelectorAll('#tiles i.y').length].join()")=='51,44')
+    check('credits list every source',await J("document.querySelectorAll('#srcs li').length")>=60)
+    check('no unfilled {{LAST}} tokens',await J("!document.body.innerHTML.includes('{{')"))
     # the decoder, by tapping
     await go(pg,'#dec',dy=-10,wait=300)
     cur=lambda: J("(()=>{const c=document.querySelector('#dLine .cell.cur');return c?c.dataset.ch:null})()")
@@ -146,7 +159,7 @@ async def run(b,vw,touch,rm=False):
 
 async def deeplink(b):
     print('deep links')
-    for h,sel,want in (('split','#split .st',2),('seniors',None,None),('decoder',None,None)):
+    for h,sel,want in (('split','#split .st',2),('seniors',None,None),('decoder',None,None),('fun',None,None),('words',None,None),('money',None,None),('mississippi',None,None)):
         ctx,pg,errs=await new_page(b,390,touch=True)
         await pg.goto('file://'+str(ROOT/'index.html')+'#'+h);await pg.wait_for_timeout(900)
         top=await pg.evaluate(f"document.getElementById('{h}').getBoundingClientRect().top")
